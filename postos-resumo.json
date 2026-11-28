@@ -1,15 +1,15 @@
 {
  "_nota": "Escrito pelo dgeg-postos.mjs com os preços dos postos lidos na API da DGEG. Médias e listas são cálculo do Literacia Financeira, não informação produzida pela DGEG. Na página citar a DGEG com a data e a hora da leitura (lidoEmLisboa). Médias nacionais e por marca: só Portugal continental.",
  "fonte": "DGEG - Direção-Geral de Energia e Geologia, portal Preços dos Combustíveis Online (https://precoscombustiveis.dgeg.gov.pt/)",
- "lidoEm": "2026-11-28T13:02:52.275Z",
- "lidoEmLisboa": "2026-11-28 13:02",
- "postosLidos": 3149,
+ "lidoEm": "2026-11-28T20:02:56.692Z",
+ "lidoEmLisboa": "2026-11-28 20:02",
+ "postosLidos": 3150,
  "minPostos": 20,
  "mediaOficial": {
   "data": "2026-11-23",
   "diferenca": {
-   "gasoleo": 0.0619,
-   "gasolina": 0.0487
+   "gasoleo": 0.0617,
+   "gasolina": 0.0486
   }
  },
  "gasoleo": {
@@ -18,9 +18,9 @@
   "diasValidos": 8,
   "postos": 2905,
   "postosIlhas": 0,
-  "semPrecoRecente": 7,
+  "semPrecoRecente": 8,
   "precosImplausiveis": 0,
-  "media": 2.1019,
+  "media": 2.1017,
   "mediana": 2.119,
   "minimo": 1.851,
   "maximo": 2.339,
@@ -52,13 +52,13 @@
    ],
    [
     "Genérico",
-    219,
-    2.074
+    221,
+    2.0744
    ],
    [
     "CEPSA",
-    138,
-    2.0876
+    137,
+    2.0874
    ],
    [
     "MOEVE",
@@ -78,7 +78,7 @@
    [
     "GALP",
     625,
-    2.1266
+    2.1261
    ],
    [
     "ALVES BANDEIRA",
@@ -98,11 +98,11 @@
    [
     "REPSOL",
     476,
-    2.1418
+    2.1416
    ],
    [
     "BP",
-    472,
+    471,
     2.1499
    ]
   ],
@@ -115,14 +115,14 @@
    ],
    [
     "Beja",
-    79,
-    2.1161,
+    80,
+    2.1168,
     1.959
    ],
    [
     "Braga",
     249,
-    2.0905,
+    2.0899,
     1.929
    ],
    [
@@ -139,8 +139,8 @@
    ],
    [
     "Coimbra",
-    143,
-    2.1041,
+    142,
+    2.1035,
     1.939
    ],
    [
@@ -158,13 +158,13 @@
    [
     "Guarda",
     96,
-    2.1065,
+    2.1062,
     1.859
    ],
    [
     "Leiria",
     215,
-    2.0914,
+    2.091,
     1.851
    ],
    [
@@ -182,7 +182,7 @@
    [
     "Porto",
     410,
-    2.0947,
+    2.0945,
     1.899
    ],
    [
@@ -194,19 +194,19 @@
    [
     "Setúbal",
     180,
-    2.1055,
+    2.1045,
     1.939
    ],
    [
     "Viana do Castelo",
     70,
-    2.103,
+    2.1025,
     1.899
    ],
    [
     "Vila Real",
     88,
-    2.1195,
+    2.1202,
     1.969
    ],
    [
@@ -221,11 +221,11 @@
   "id": 3201,
   "nome": "Gasolina simples 95",
   "diasValidos": 8,
-  "postos": 3066,
+  "postos": 3065,
   "postosIlhas": 0,
-  "semPrecoRecente": 5,
+  "semPrecoRecente": 7,
   "precosImplausiveis": 0,
-  "media": 1.9047,
+  "media": 1.9046,
   "mediana": 1.914,
   "minimo": 1.681,
   "maximo": 2.167,
@@ -252,13 +252,13 @@
    ],
    [
     "CEPSA",
-    138,
+    137,
     1.883
    ],
    [
     "MOEVE",
-    102,
-    1.8831
+    101,
+    1.8834
    ],
    [
     "PRIO",
@@ -267,7 +267,7 @@
    ],
    [
     "Genérico",
-    207,
+    209,
     1.8931
    ],
    [
@@ -278,7 +278,7 @@
    [
     "GALP",
     615,
-    1.9234
+    1.9229
    ],
    [
     "SHELL",
@@ -303,11 +303,11 @@
    [
     "REPSOL",
     474,
-    1.9429
+    1.9427
    ],
    [
     "BP",
-    467,
+    466,
     1.9489
    ]
   ],
@@ -320,14 +320,14 @@
    ],
    [
     "Beja",
-    75,
-    1.9266,
+    76,
+    1.927,
     1.764
    ],
    [
     "Braga",
     266,
-    1.8912,
+    1.8906,
     1.729
    ],
    [
@@ -344,8 +344,8 @@
    ],
    [
     "Coimbra",
-    149,
-    1.9053,
+    148,
+    1.905,
     1.739
    ],
    [
@@ -356,20 +356,20 @@
    ],
    [
     "Faro",
-    175,
-    1.9131,
+    174,
+    1.9134,
     1.699
    ],
    [
     "Guarda",
     98,
-    1.9117,
+    1.9115,
     1.699
    ],
    [
     "Leiria",
     228,
-    1.897,
+    1.8967,
     1.681
    ],
    [
@@ -387,7 +387,7 @@
    [
     "Porto",
     445,
-    1.8968,
+    1.8967,
     1.697
    ],
    [
@@ -399,25 +399,25 @@
    [
     "Setúbal",
     193,
-    1.9051,
+    1.9042,
     1.768
    ],
    [
     "Viana do Castelo",
     75,
-    1.9003,
+    1.8997,
     1.699
    ],
    [
     "Vila Real",
     91,
-    1.9218,
+    1.9224,
     1.769
    ],
    [
     "Viseu",
     161,
-    1.9058,
+    1.9059,
     1.769
    ]
   ]
