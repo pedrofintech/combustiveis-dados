@@ -1,6 +1,6 @@
 {
  "_nota": "Escrito pelo ilhas-precos.mjs: preços máximos de venda ao público dos combustíveis fixados pelo Governo Regional da Madeira (todas as semanas) e dos Açores (todos os meses), lidos dos jornais oficiais. Os postos não podem vender acima destes preços. O GPL Auto não tem preço fixado nas ilhas.",
- "atualizadoEm": "2026-11-27T18:26:27.579Z",
+ "atualizadoEm": "2026-11-30T21:39:50.878Z",
  "regioes": {
   "madeira": {
    "nome": "Madeira",
@@ -50,6 +50,15 @@
    "jornal": "Jornal Oficial da Região Autónoma dos Açores",
    "periodo": "mês",
    "precos": [
+    {
+     "ato": "Despacho Normativo n.º 37/2026",
+     "desde": "2026-12-01",
+     "gasoleo": 1.943,
+     "gasolina": 1.834,
+     "publicado": "2026-11-30",
+     "jornal": "I série, n.º 153",
+     "url": "https://jo.azores.gov.pt/pdf/atos/37-I-Despacho_Normativo-2026-11-30.pdf"
+    },
     {
      "ato": "Despacho Normativo n.º 33/2026",
      "desde": "2026-11-01",
