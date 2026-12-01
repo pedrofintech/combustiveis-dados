@@ -1,22 +1,14 @@
 {
-  "atualizado": "2026-11-30",
+  "atualizado": "2026-12-01",
   "semanaInicio": "2026-11-30",
   "semanaFim": "2026-12-06",
   "gasoleo": {
     "atual": 2.04,
-    "variacao": -0.07,
-    "intervalo": {
-      "min": -9,
-      "max": -4.5
-    }
+    "variacao": -0.054
   },
   "gasolina": {
     "atual": 1.856,
-    "variacao": -0.016,
-    "intervalo": {
-      "min": -3,
-      "max": 0
-    }
+    "variacao": -0.033
   },
   "isp": {
     "portaria": "Portaria n.º 345-C/2026/1, de 14 de agosto",
@@ -46,12 +38,11 @@
     },
     {
       "semana": "30/11",
-      "gasolina": 1.84,
-      "gasoleo": 1.97,
-      "previsto": true
+      "gasolina": 1.823,
+      "gasoleo": 1.986
     }
   ],
-  "fonte": "modelo-proprio",
+  "fonte": "dgeg-confirmado",
   "baseConfirmada": true,
   "modelo": {
     "janelaCompleta": false,
@@ -147,11 +138,16 @@
       "data": "2026-11-23",
       "gasolina": 1.856,
       "gasoleo": 2.04
+    },
+    {
+      "data": "2026-11-30",
+      "gasolina": 1.823,
+      "gasoleo": 1.986
     }
   ],
   "fiscalidade": {
     "iva": 0.23,
-    "emVigor": "30 de novembro de 2026 (estimativa a partir da decomposicao oficial da ENSE, a aguardar a portaria)",
+    "emVigor": "1 de dezembro de 2026 (estimativa a partir da decomposicao oficial da ENSE, a aguardar a portaria)",
     "portaria": "Portaria de 11 de setembro de 2026 (em vigor a 14 de setembro)",
     "gasolina": {
       "ispBase": 0.49752,
@@ -167,36 +163,23 @@
     }
   },
   "placar": {
-    "atualizado": "2026-11-30",
-    "semanas": 13,
-    "semanasComSetor": 12,
+    "atualizado": "2026-12-01",
+    "semanas": 14,
+    "semanasComSetor": 13,
     "gasoleo": {
-      "erroMedioModelo": 2.02,
-      "erroMedioSetor": 2.31
+      "erroMedioModelo": 2,
+      "erroMedioSetor": 2.37
     },
     "gasolina": {
-      "erroMedioModelo": 2.32,
-      "erroMedioSetor": 2.28
+      "erroMedioModelo": 2.28,
+      "erroMedioSetor": 2.24
     },
     "vitorias": {
-      "modelo": 9,
+      "modelo": 10,
       "setor": 14,
-      "empates": 1
+      "empates": 2
     },
     "ultimas": [
-      {
-        "semana": "2026-10-05",
-        "gasoleo": {
-          "modelo": -0.2,
-          "setor": -3,
-          "real": -3.1
-        },
-        "gasolina": {
-          "modelo": 0.7,
-          "setor": -3.5,
-          "real": -1.8
-        }
-      },
       {
         "semana": "2026-10-12",
         "gasoleo": {
@@ -287,6 +270,19 @@
           "setor": -4.5,
           "real": -3.1
         }
+      },
+      {
+        "semana": "2026-11-30",
+        "gasoleo": {
+          "modelo": -7.2,
+          "setor": -8.5,
+          "real": -5.4
+        },
+        "gasolina": {
+          "modelo": -1.6,
+          "setor": -5,
+          "real": -3.3
+        }
       }
     ]
   },
@@ -303,5 +299,11 @@
       "variacao": -0.05,
       "preco": null
     }
+  },
+  "confirmacao": {
+    "data": "2026-11-30",
+    "gasoleo": 1.986,
+    "gasolina": 1.823,
+    "fonte": "dgeg"
   }
 }

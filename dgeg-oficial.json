@@ -1,7 +1,7 @@
 {
   "_nota": "Escrito pelo dgeg-oficial.mjs: média oficial da DGEG de cada segunda-feira (preço médio diário, gasóleo simples e gasolina simples 95). O override.json ganha sempre.",
   "fonte": "https://precoscombustiveis.dgeg.gov.pt/estatistica/preco-medio-diario/",
-  "atualizado": "2026-11-24T03:06:27.221Z",
+  "atualizado": "2026-12-01T08:10:13.514Z",
   "leituras": [
     {
       "data": "2026-10-12",
@@ -37,6 +37,11 @@
       "data": "2026-11-23",
       "gasolina": 1.856,
       "gasoleo": 2.04
+    },
+    {
+      "data": "2026-11-30",
+      "gasolina": 1.823,
+      "gasoleo": 1.986
     }
   ]
 }
