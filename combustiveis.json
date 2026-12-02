@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-01",
+  "atualizado": "2026-12-02",
   "semanaInicio": "2026-11-30",
   "semanaFim": "2026-12-06",
   "gasoleo": {
@@ -147,23 +147,23 @@
   ],
   "fiscalidade": {
     "iva": 0.23,
-    "emVigor": "1 de dezembro de 2026 (estimativa a partir da decomposicao oficial da ENSE, a aguardar a portaria)",
+    "emVigor": "2 de dezembro de 2026 (estimativa a partir da decomposicao oficial da ENSE, a aguardar a portaria)",
     "portaria": "Portaria de 11 de setembro de 2026 (em vigor a 14 de setembro)",
     "gasolina": {
       "ispBase": 0.49752,
       "csr": 0.087,
       "carbono": 0.15911,
-      "desconto": 0.03263
+      "desconto": 0.03163
     },
     "gasoleo": {
       "ispBase": 0.3616,
       "csr": 0.111,
       "carbono": 0.17334,
-      "desconto": 0.07594
+      "desconto": 0.07493999999999999
     }
   },
   "placar": {
-    "atualizado": "2026-12-01",
+    "atualizado": "2026-12-02",
     "semanas": 14,
     "semanasComSetor": 13,
     "gasoleo": {
@@ -287,7 +287,7 @@
     ]
   },
   "espelho": {
-    "lidoEm": "2026-11-30",
+    "lidoEm": "2026-12-02",
     "semanaInicio": "2026-11-30",
     "semanaFim": "2026-12-06",
     "fonte": "precocombustiveis.pt via r.jina.ai (com ISP)",
