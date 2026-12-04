@@ -4,18 +4,18 @@
   "semanaFim": "2026-12-13",
   "gasoleo": {
     "atual": 1.986,
-    "variacao": -0.008,
+    "variacao": -0.007,
     "intervalo": {
-      "min": -1.5,
-      "max": -0.5
+      "min": -1,
+      "max": 0
     }
   },
   "gasolina": {
     "atual": 1.823,
-    "variacao": 0.022,
+    "variacao": 0.023,
     "intervalo": {
-      "min": 1,
-      "max": 3
+      "min": 1.5,
+      "max": 3.5
     }
   },
   "isp": {
@@ -46,8 +46,8 @@
     },
     {
       "semana": "07/12",
-      "gasolina": 1.845,
-      "gasoleo": 1.978,
+      "gasolina": 1.846,
+      "gasoleo": 1.979,
       "previsto": true
     }
   ],
