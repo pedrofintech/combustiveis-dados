@@ -1,21 +1,21 @@
 {
-  "atualizado": "2026-12-03",
+  "atualizado": "2026-12-04",
   "semanaInicio": "2026-12-07",
   "semanaFim": "2026-12-13",
   "gasoleo": {
     "atual": 1.986,
-    "variacao": 0.011,
+    "variacao": -0.001,
     "intervalo": {
-      "min": 0,
-      "max": 2
+      "min": -0.5,
+      "max": 0.5
     }
   },
   "gasolina": {
     "atual": 1.823,
-    "variacao": 0.028,
+    "variacao": 0.026,
     "intervalo": {
       "min": 1.5,
-      "max": 4.5
+      "max": 3.5
     }
   },
   "isp": {
@@ -46,16 +46,16 @@
     },
     {
       "semana": "07/12",
-      "gasolina": 1.851,
-      "gasoleo": 1.997,
+      "gasolina": 1.849,
+      "gasoleo": 1.985,
       "previsto": true
     }
   ],
   "fonte": "modelo-proprio",
   "baseConfirmada": true,
   "modelo": {
-    "janelaCompleta": false,
-    "diasDeCotacoes": 4,
+    "janelaCompleta": true,
+    "diasDeCotacoes": 5,
     "k": {
       "gasoleo": 1.04,
       "gasolina": 1.04
@@ -156,23 +156,23 @@
   ],
   "fiscalidade": {
     "iva": 0.23,
-    "emVigor": "3 de dezembro de 2026 (estimativa a partir da decomposicao oficial da ENSE, a aguardar a portaria)",
+    "emVigor": "2026-09-14",
     "portaria": "Portaria de 11 de setembro de 2026 (em vigor a 14 de setembro)",
     "gasolina": {
       "ispBase": 0.49752,
       "csr": 0.087,
       "carbono": 0.15911,
-      "desconto": 0.02863
+      "desconto": 0.06592
     },
     "gasoleo": {
       "ispBase": 0.3616,
       "csr": 0.111,
       "carbono": 0.17334,
-      "desconto": 0.07094
+      "desconto": 0.09758
     }
   },
   "placar": {
-    "atualizado": "2026-12-03",
+    "atualizado": "2026-12-04",
     "semanas": 14,
     "semanasComSetor": 13,
     "gasoleo": {
