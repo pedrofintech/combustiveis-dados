@@ -1,26 +1,26 @@
 {
  "_nota": "Escrito pelo dgeg-postos.mjs com os preços dos postos lidos na API da DGEG. Médias e listas são cálculo do Literacia Financeira, não informação produzida pela DGEG. Na página citar a DGEG com a data e a hora da leitura (lidoEmLisboa). Médias nacionais e por marca: só Portugal continental.",
  "fonte": "DGEG - Direção-Geral de Energia e Geologia, portal Preços dos Combustíveis Online (https://precoscombustiveis.dgeg.gov.pt/)",
- "lidoEm": "2026-12-05T03:02:19.956Z",
- "lidoEmLisboa": "2026-12-05 03:02",
+ "lidoEm": "2026-12-05T20:02:21.220Z",
+ "lidoEmLisboa": "2026-12-05 20:02",
  "postosLidos": 3097,
  "minPostos": 20,
  "mediaOficial": {
   "data": "2026-11-30",
   "diferenca": {
-   "gasoleo": 0.0615,
-   "gasolina": 0.0485
+   "gasoleo": 0.0608,
+   "gasolina": 0.048
   }
  },
  "gasoleo": {
   "id": 2101,
   "nome": "Gasóleo simples",
   "diasValidos": 8,
-  "postos": 2865,
+  "postos": 2863,
   "postosIlhas": 0,
-  "semPrecoRecente": 4,
+  "semPrecoRecente": 6,
   "precosImplausiveis": 0,
-  "media": 2.0475,
+  "media": 2.0468,
   "mediana": 2.066,
   "minimo": 1.795,
   "maximo": 2.277,
@@ -57,8 +57,8 @@
    ],
    [
     "Genérico",
-    224,
-    2.0202
+    223,
+    2.02
    ],
    [
     "CEPSA",
@@ -68,12 +68,12 @@
    [
     "FREITAS",
     58,
-    2.0418
+    2.0412
    ],
    [
     "GALP",
-    632,
-    2.0735
+    631,
+    2.0709
    ],
    [
     "ALVES BANDEIRA",
@@ -98,26 +98,26 @@
    [
     "BP",
     461,
-    2.0941
+    2.0939
    ]
   ],
   "distritos": [
    [
     "Aveiro",
     230,
-    2.0332,
+    2.0331,
     1.795
    ],
    [
     "Beja",
     77,
-    2.0568,
+    2.0563,
     1.945
    ],
    [
     "Braga",
     239,
-    2.0325,
+    2.0324,
     1.879
    ],
    [
@@ -140,56 +140,56 @@
    ],
    [
     "Évora",
-    74,
-    2.0703,
+    73,
+    2.0674,
     1.935
    ],
    [
     "Faro",
     173,
-    2.055,
+    2.0537,
     1.809
    ],
    [
     "Guarda",
     93,
-    2.0551,
+    2.0548,
     1.891
    ],
    [
     "Leiria",
     209,
-    2.0396,
+    2.0377,
     1.851
    ],
    [
     "Lisboa",
     348,
-    2.0604,
+    2.0599,
     1.889
    ],
    [
     "Portalegre",
     42,
-    2.0609,
+    2.059,
     1.919
    ],
    [
     "Porto",
-    410,
-    2.042,
+    409,
+    2.0412,
     1.795
    ],
    [
     "Santarém",
     205,
-    2.0449,
+    2.0444,
     1.795
    ],
    [
     "Setúbal",
     180,
-    2.0515,
+    2.0504,
     1.889
    ],
    [
@@ -216,11 +216,11 @@
   "id": 3201,
   "nome": "Gasolina simples 95",
   "diasValidos": 8,
-  "postos": 3022,
+  "postos": 3020,
   "postosIlhas": 0,
-  "semPrecoRecente": 4,
+  "semPrecoRecente": 6,
   "precosImplausiveis": 0,
-  "media": 1.8715,
+  "media": 1.871,
   "mediana": 1.884,
   "minimo": 1.609,
   "maximo": 2.167,
@@ -233,7 +233,7 @@
    [
     "INTERMARCHÉ",
     212,
-    1.7706
+    1.7707
    ],
    [
     "GESTROIL ENERGY",
@@ -262,18 +262,18 @@
    ],
    [
     "Genérico",
-    211,
-    1.8607
+    210,
+    1.8606
    ],
    [
     "FREITAS",
     58,
-    1.8643
+    1.8638
    ],
    [
     "GALP",
-    620,
-    1.8938
+    619,
+    1.8913
    ],
    [
     "SHELL",
@@ -288,7 +288,7 @@
    [
     "REPSOL",
     464,
-    1.9038
+    1.9039
    ],
    [
     "GASPE",
@@ -298,20 +298,20 @@
    [
     "BP",
     456,
-    1.9166
+    1.9164
    ]
   ],
   "distritos": [
    [
     "Aveiro",
     252,
-    1.8631,
+    1.863,
     1.639
    ],
    [
     "Beja",
     73,
-    1.891,
+    1.8905,
     1.769
    ],
    [
@@ -340,56 +340,56 @@
    ],
    [
     "Évora",
-    77,
-    1.8884,
+    76,
+    1.8861,
     1.75
    ],
    [
     "Faro",
     180,
-    1.8776,
+    1.8764,
     1.659
    ],
    [
     "Guarda",
     95,
-    1.8811,
+    1.881,
     1.769
    ],
    [
     "Leiria",
     223,
-    1.865,
+    1.8634,
     1.681
    ],
    [
     "Lisboa",
     365,
-    1.8853,
+    1.8849,
     1.699
    ],
    [
     "Portalegre",
     45,
-    1.8784,
+    1.8767,
     1.769
    ],
    [
     "Porto",
-    445,
-    1.8644,
+    444,
+    1.8637,
     1.639
    ],
    [
     "Santarém",
     212,
-    1.8715,
+    1.8709,
     1.639
    ],
    [
     "Setúbal",
     192,
-    1.8703,
+    1.8693,
     1.723
    ],
    [
