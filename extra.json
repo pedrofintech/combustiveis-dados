@@ -1,32 +1,31 @@
 {
- "atualizado": "2026-12-07",
+ "atualizado": "2026-12-08",
  "eficiente": {
-  "semana": "30 de novembro a 6 de dezembro",
-  "inicio": "2026-11-30",
-  "fonte": "https://www.erse.pt/media/thkb4ic3/relatório-semanal-30nov-06dez.pdf",
+  "semana": "7 a 13 de dezembro",
+  "inicio": "2026-12-07",
+  "fonte": "https://www.erse.pt/media/paznuetu/relatório-semanal-07dez-13dez.pdf",
   "gasolina": {
-   "pvp": 1.854,
-   "semImpostos": 0.873,
-   "variacaoPct": -2.3
+   "pvp": 1.887,
+   "semImpostos": 0.907,
+   "variacaoPct": 1.8
   },
   "gasoleo": {
    "pvp": 2.022,
-   "semImpostos": 1.172,
-   "variacaoPct": -3.5
+   "semImpostos": 1.177
   },
   "anterior": {
-   "semana": "23 a 29 de novembro",
+   "semana": "30 de novembro a 6 de dezembro",
    "gasolina": {
-    "porticoCent": 1.4,
-    "porticoPct": 0.7,
-    "descontosCent": -4.5,
-    "descontosPct": -2.4
+    "porticoCent": 3.0,
+    "porticoPct": 1.6,
+    "descontosCent": -3.5,
+    "descontosPct": -1.9
    },
    "gasoleo": {
-    "porticoCent": 1.3,
-    "porticoPct": 0.6,
-    "descontosCent": -6.1,
-    "descontosPct": -2.9
+    "porticoCent": 4.1,
+    "porticoPct": 2.0,
+    "descontosCent": -4.1,
+    "descontosPct": -2.1
    }
   }
  },
@@ -196,5 +195,5 @@
    ]
   }
  },
- "eficiente_lido": "2026-12-03"
+ "eficiente_lido": "2026-12-08"
 }
