@@ -1,9 +1,6 @@
 {
  "madeira": {
   "vistos": {
-   "IISerie-214-2026-11-25.pdf": "2026-11-25",
-   "IISerie-214-2026-11-25Supl.pdf": "2026-11-25",
-   "IISerie-215-2026-11-26.pdf": "2026-11-26",
    "IISerie-216-2026-11-27.pdf": "2026-11-27",
    "IISerie-216-2026-11-27Supl.pdf": "2026-11-27",
    "IISerie-216-2026-11-27Supl2.pdf": "2026-11-27",
@@ -19,7 +16,7 @@
  },
  "acores": {
   "ano": 2026,
-  "numero": 154,
-  "suplemento": 0
+  "numero": 155,
+  "suplemento": 1
  }
 }
