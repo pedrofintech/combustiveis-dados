@@ -1,13 +1,13 @@
 {
-  "atualizado": "2026-12-10",
+  "atualizado": "2026-12-11",
   "semanaInicio": "2026-12-14",
   "semanaFim": "2026-12-20",
   "gasoleo": {
     "atual": 1.98,
-    "variacao": -0.068,
+    "variacao": -0.072,
     "intervalo": {
-      "min": -9,
-      "max": -4.5
+      "min": -9.5,
+      "max": -5
     }
   },
   "gasolina": {
@@ -47,7 +47,7 @@
     {
       "semana": "14/12",
       "gasolina": 1.835,
-      "gasoleo": 1.912,
+      "gasoleo": 1.908,
       "previsto": true
     }
   ],
@@ -177,7 +177,7 @@
     }
   },
   "placar": {
-    "atualizado": "2026-12-10",
+    "atualizado": "2026-12-11",
     "semanas": 15,
     "semanasComSetor": 14,
     "gasoleo": {
