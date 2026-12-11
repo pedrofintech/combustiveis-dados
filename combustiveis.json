@@ -4,18 +4,18 @@
   "semanaFim": "2026-12-20",
   "gasoleo": {
     "atual": 1.98,
-    "variacao": -0.072,
+    "variacao": -0.077,
     "intervalo": {
       "min": -9.5,
-      "max": -5
+      "max": -6
     }
   },
   "gasolina": {
     "atual": 1.843,
-    "variacao": -0.008,
+    "variacao": -0.013,
     "intervalo": {
       "min": -2.5,
-      "max": 0.5
+      "max": -0.5
     }
   },
   "isp": {
@@ -46,16 +46,16 @@
     },
     {
       "semana": "14/12",
-      "gasolina": 1.835,
-      "gasoleo": 1.908,
+      "gasolina": 1.83,
+      "gasoleo": 1.903,
       "previsto": true
     }
   ],
   "fonte": "modelo-proprio",
   "baseConfirmada": true,
   "modelo": {
-    "janelaCompleta": false,
-    "diasDeCotacoes": 4,
+    "janelaCompleta": true,
+    "diasDeCotacoes": 5,
     "k": {
       "gasoleo": 1.04,
       "gasolina": 1.04
@@ -301,16 +301,16 @@
     ]
   },
   "espelho": {
-    "lidoEm": "2026-12-09",
-    "semanaInicio": "2026-12-07",
-    "semanaFim": "2026-12-13",
+    "lidoEm": "2026-12-11",
+    "semanaInicio": "2026-12-14",
+    "semanaFim": "2026-12-20",
     "fonte": "precocombustiveis.pt via r.jina.ai (com ISP)",
     "gasoleo": {
-      "variacao": 0.015,
+      "variacao": -0.08,
       "preco": null
     },
     "gasolina": {
-      "variacao": 0.04,
+      "variacao": -0.015,
       "preco": null
     }
   }
