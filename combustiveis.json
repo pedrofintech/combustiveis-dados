@@ -1,22 +1,14 @@
 {
-  "atualizado": "2026-12-14",
+  "atualizado": "2026-12-16",
   "semanaInicio": "2026-12-14",
   "semanaFim": "2026-12-20",
   "gasoleo": {
     "atual": 1.98,
-    "variacao": -0.076,
-    "intervalo": {
-      "min": -9.5,
-      "max": -5.5
-    }
+    "variacao": -0.057
   },
   "gasolina": {
     "atual": 1.843,
-    "variacao": -0.013,
-    "intervalo": {
-      "min": -2.5,
-      "max": -0.5
-    }
+    "variacao": -0.006
   },
   "isp": {
     "portaria": "Portaria n.º 345-C/2026/1, de 14 de agosto",
@@ -46,12 +38,11 @@
     },
     {
       "semana": "14/12",
-      "gasolina": 1.83,
-      "gasoleo": 1.904,
-      "previsto": true
+      "gasolina": 1.837,
+      "gasoleo": 1.923
     }
   ],
-  "fonte": "modelo-proprio",
+  "fonte": "dgeg-confirmado",
   "baseConfirmada": true,
   "modelo": {
     "janelaCompleta": true,
@@ -157,6 +148,11 @@
       "data": "2026-12-07",
       "gasolina": 1.843,
       "gasoleo": 1.98
+    },
+    {
+      "data": "2026-12-14",
+      "gasolina": 1.837,
+      "gasoleo": 1.923
     }
   ],
   "fiscalidade": {
@@ -177,36 +173,23 @@
     }
   },
   "placar": {
-    "atualizado": "2026-12-14",
-    "semanas": 15,
-    "semanasComSetor": 14,
+    "atualizado": "2026-12-16",
+    "semanas": 16,
+    "semanasComSetor": 15,
     "gasoleo": {
-      "erroMedioModelo": 1.87,
+      "erroMedioModelo": 1.88,
       "erroMedioSetor": 2.35
     },
     "gasolina": {
-      "erroMedioModelo": 2.15,
-      "erroMedioSetor": 2.22
+      "erroMedioModelo": 2.06,
+      "erroMedioSetor": 2.13
     },
     "vitorias": {
-      "modelo": 12,
+      "modelo": 14,
       "setor": 14,
       "empates": 2
     },
     "ultimas": [
-      {
-        "semana": "2026-10-19",
-        "gasoleo": {
-          "modelo": 3.9,
-          "setor": 4.5,
-          "real": 2.7
-        },
-        "gasolina": {
-          "modelo": -0.7,
-          "setor": -1.5,
-          "real": -1.1
-        }
-      },
       {
         "semana": "2026-10-26",
         "gasoleo": {
@@ -297,11 +280,24 @@
           "setor": 4,
           "real": 2
         }
+      },
+      {
+        "semana": "2026-12-14",
+        "gasoleo": {
+          "modelo": -7.6,
+          "setor": -8,
+          "real": -5.7
+        },
+        "gasolina": {
+          "modelo": -1.3,
+          "setor": -1.5,
+          "real": -0.6
+        }
       }
     ]
   },
   "espelho": {
-    "lidoEm": "2026-12-14",
+    "lidoEm": "2026-12-16",
     "semanaInicio": "2026-12-14",
     "semanaFim": "2026-12-20",
     "fonte": "precocombustiveis.pt via r.jina.ai (com ISP)",
@@ -313,5 +309,11 @@
       "variacao": -0.015,
       "preco": null
     }
+  },
+  "confirmacao": {
+    "data": "2026-12-14",
+    "gasoleo": 1.923,
+    "gasolina": 1.837,
+    "fonte": "dgeg"
   }
 }
