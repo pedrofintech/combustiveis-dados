@@ -1,26 +1,26 @@
 {
  "_nota": "Escrito pelo dgeg-postos.mjs com os preços dos postos lidos na API da DGEG. Médias e listas são cálculo do Literacia Financeira, não informação produzida pela DGEG. Na página citar a DGEG com a data e a hora da leitura (lidoEmLisboa). Médias nacionais e por marca: só Portugal continental.",
  "fonte": "DGEG - Direção-Geral de Energia e Geologia, portal Preços dos Combustíveis Online (https://precoscombustiveis.dgeg.gov.pt/)",
- "lidoEm": "2026-12-16T20:02:59.065Z",
- "lidoEmLisboa": "2026-12-16 20:02",
- "postosLidos": 3199,
+ "lidoEm": "2026-12-17T03:02:16.313Z",
+ "lidoEmLisboa": "2026-12-17 03:02",
+ "postosLidos": 3142,
  "minPostos": 20,
  "mediaOficial": {
   "data": "2026-12-14",
   "diferenca": {
-   "gasoleo": 0.0601,
-   "gasolina": 0.0515
+   "gasoleo": 0.0602,
+   "gasolina": 0.0517
   }
  },
  "gasoleo": {
   "id": 2101,
   "nome": "Gasóleo simples",
   "diasValidos": 8,
-  "postos": 2882,
+  "postos": 2885,
   "postosIlhas": 0,
-  "semPrecoRecente": 72,
+  "semPrecoRecente": 12,
   "precosImplausiveis": 0,
-  "media": 1.9831,
+  "media": 1.9832,
   "mediana": 1.999,
   "minimo": 1.719,
   "maximo": 2.199,
@@ -33,7 +33,7 @@
    [
     "INTERMARCHÉ",
     215,
-    1.8668
+    1.8664
    ],
    [
     "AUCHAN",
@@ -57,8 +57,8 @@
    ],
    [
     "Genérico",
-    218,
-    1.9566
+    219,
+    1.9569
    ],
    [
     "MOEVE",
@@ -83,7 +83,7 @@
    [
     "GALP",
     624,
-    2.0118
+    2.0117
    ],
    [
     "SHELL",
@@ -102,27 +102,27 @@
    ],
    [
     "BP",
-    462,
-    2.0323
+    464,
+    2.0331
    ]
   ],
   "distritos": [
    [
     "Aveiro",
     228,
-    1.9666,
+    1.9667,
     1.719
    ],
    [
     "Beja",
-    80,
-    1.9954,
+    81,
+    1.9957,
     1.834
    ],
    [
     "Braga",
     248,
-    1.9697,
+    1.9702,
     1.779
    ],
    [
@@ -140,7 +140,7 @@
    [
     "Coimbra",
     143,
-    1.9817,
+    1.9816,
     1.759
    ],
    [
@@ -163,8 +163,8 @@
    ],
    [
     "Leiria",
-    214,
-    1.9718,
+    216,
+    1.9726,
     1.791
    ],
    [
@@ -182,7 +182,7 @@
    [
     "Porto",
     411,
-    1.9778,
+    1.978,
     1.719
    ],
    [
@@ -194,7 +194,7 @@
    [
     "Setúbal",
     179,
-    1.986,
+    1.9855,
     1.759
    ],
    [
@@ -221,11 +221,11 @@
   "id": 3201,
   "nome": "Gasolina simples 95",
   "diasValidos": 8,
-  "postos": 3051,
+  "postos": 3054,
   "postosIlhas": 0,
-  "semPrecoRecente": 68,
+  "semPrecoRecente": 12,
   "precosImplausiveis": 0,
-  "media": 1.8885,
+  "media": 1.8887,
   "mediana": 1.904,
   "minimo": 1.595,
   "maximo": 2.124,
@@ -272,8 +272,8 @@
    ],
    [
     "Genérico",
-    206,
-    1.8741
+    207,
+    1.8746
    ],
    [
     "FREITAS",
@@ -288,12 +288,12 @@
    [
     "REPSOL",
     462,
-    1.915
+    1.9149
    ],
    [
     "GALP",
     616,
-    1.9192
+    1.9191
    ],
    [
     "ALVES BANDEIRA",
@@ -307,27 +307,27 @@
    ],
    [
     "BP",
-    459,
-    1.9378
+    461,
+    1.9386
    ]
   ],
   "distritos": [
    [
     "Aveiro",
     251,
-    1.8749,
+    1.875,
     1.639
    ],
    [
     "Beja",
-    76,
-    1.9126,
+    77,
+    1.9134,
     1.714
    ],
    [
     "Braga",
     267,
-    1.8726,
+    1.8729,
     1.698
    ],
    [
@@ -345,7 +345,7 @@
    [
     "Coimbra",
     149,
-    1.8904,
+    1.8905,
     1.669
    ],
    [
@@ -368,8 +368,8 @@
    ],
    [
     "Leiria",
-    228,
-    1.8793,
+    230,
+    1.88,
     1.651
    ],
    [
@@ -387,7 +387,7 @@
    [
     "Porto",
     446,
-    1.8818,
+    1.882,
     1.639
    ],
    [
@@ -405,7 +405,7 @@
    [
     "Viana do Castelo",
     70,
-    1.8827,
+    1.8826,
     1.665
    ],
    [
@@ -426,11 +426,11 @@
   "id": 1120,
   "nome": "GPL Auto",
   "diasValidos": 31,
-  "postos": 436,
+  "postos": 432,
   "postosIlhas": 0,
   "semPrecoRecente": 0,
   "precosImplausiveis": 0,
-  "media": 1.1064,
+  "media": 1.1061,
   "mediana": 1.119,
   "minimo": 0.93,
   "maximo": 1.259,
@@ -442,18 +442,18 @@
    ],
    [
     "PRIO",
-    35,
-    1.0387
+    34,
+    1.0375
    ],
    [
     "Genérico",
-    30,
-    1.0871
+    29,
+    1.084
    ],
    [
     "CEPSA",
-    21,
-    1.123
+    20,
+    1.1248
    ],
    [
     "GALP",
@@ -462,8 +462,8 @@
    ],
    [
     "REPSOL",
-    105,
-    1.1365
+    104,
+    1.136
    ],
    [
     "BP",
@@ -474,8 +474,8 @@
   "distritos": [
    [
     "Aveiro",
-    34,
-    1.1044,
+    33,
+    1.105,
     0.998
    ],
    [
@@ -546,8 +546,8 @@
    ],
    [
     "Porto",
-    82,
-    1.0974,
+    81,
+    1.0977,
     0.97
    ],
    [
@@ -564,8 +564,8 @@
    ],
    [
     "Viana do Castelo",
-    13,
-    1.1342,
+    12,
+    1.1297,
     1.079
    ],
    [
@@ -576,8 +576,8 @@
    ],
    [
     "Viseu",
-    20,
-    1.1245,
+    19,
+    1.1216,
     0.959
    ]
   ]
