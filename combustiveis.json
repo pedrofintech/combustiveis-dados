@@ -12,7 +12,7 @@
   },
   "gasolina": {
     "atual": 1.837,
-    "variacao": -0.012,
+    "variacao": -0.011,
     "intervalo": {
       "min": -2.5,
       "max": 0.5
@@ -46,7 +46,7 @@
     },
     {
       "semana": "21/12",
-      "gasolina": 1.825,
+      "gasolina": 1.826,
       "gasoleo": 1.902,
       "previsto": true
     }
