@@ -1,14 +1,22 @@
 {
-  "atualizado": "2026-12-16",
-  "semanaInicio": "2026-12-14",
-  "semanaFim": "2026-12-20",
+  "atualizado": "2026-12-17",
+  "semanaInicio": "2026-12-21",
+  "semanaFim": "2026-12-27",
   "gasoleo": {
-    "atual": 1.98,
-    "variacao": -0.057
+    "atual": 1.923,
+    "variacao": -0.021,
+    "intervalo": {
+      "min": -3,
+      "max": -1
+    }
   },
   "gasolina": {
-    "atual": 1.843,
-    "variacao": -0.006
+    "atual": 1.837,
+    "variacao": -0.011,
+    "intervalo": {
+      "min": -2.5,
+      "max": 0.5
+    }
   },
   "isp": {
     "portaria": "Portaria n.º 345-C/2026/1, de 14 de agosto",
@@ -16,11 +24,6 @@
     "gasolina": 49.61
   },
   "historico": [
-    {
-      "semana": "16/11",
-      "gasolina": 1.887,
-      "gasoleo": 2.078
-    },
     {
       "semana": "23/11",
       "gasolina": 1.856,
@@ -40,13 +43,19 @@
       "semana": "14/12",
       "gasolina": 1.837,
       "gasoleo": 1.923
+    },
+    {
+      "semana": "21/12",
+      "gasolina": 1.826,
+      "gasoleo": 1.902,
+      "previsto": true
     }
   ],
-  "fonte": "dgeg-confirmado",
+  "fonte": "modelo-proprio",
   "baseConfirmada": true,
   "modelo": {
-    "janelaCompleta": true,
-    "diasDeCotacoes": 5,
+    "janelaCompleta": false,
+    "diasDeCotacoes": 4,
     "k": {
       "gasoleo": 1.04,
       "gasolina": 1.04
@@ -57,7 +66,7 @@
       "cambio": "frankfurter"
     }
   },
-  "baseData": "2026-12-07",
+  "baseData": "2026-12-14",
   "historicoOficial": [
     {
       "data": "2026-08-10",
@@ -173,7 +182,7 @@
     }
   },
   "placar": {
-    "atualizado": "2026-12-16",
+    "atualizado": "2026-12-17",
     "semanas": 16,
     "semanasComSetor": 15,
     "gasoleo": {
@@ -297,7 +306,7 @@
     ]
   },
   "espelho": {
-    "lidoEm": "2026-12-16",
+    "lidoEm": "2026-12-17",
     "semanaInicio": "2026-12-14",
     "semanaFim": "2026-12-20",
     "fonte": "precocombustiveis.pt via r.jina.ai (com ISP)",
@@ -309,11 +318,5 @@
       "variacao": -0.015,
       "preco": null
     }
-  },
-  "confirmacao": {
-    "data": "2026-12-14",
-    "gasoleo": 1.923,
-    "gasolina": 1.837,
-    "fonte": "dgeg"
   }
 }
