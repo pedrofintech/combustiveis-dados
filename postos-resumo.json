@@ -1,26 +1,26 @@
 {
  "_nota": "Escrito pelo dgeg-postos.mjs com os preços dos postos lidos na API da DGEG. Médias e listas são cálculo do Literacia Financeira, não informação produzida pela DGEG. Na página citar a DGEG com a data e a hora da leitura (lidoEmLisboa). Médias nacionais e por marca: só Portugal continental.",
  "fonte": "DGEG - Direção-Geral de Energia e Geologia, portal Preços dos Combustíveis Online (https://precoscombustiveis.dgeg.gov.pt/)",
- "lidoEm": "2026-12-18T03:02:16.364Z",
- "lidoEmLisboa": "2026-12-18 03:02",
- "postosLidos": 3142,
+ "lidoEm": "2026-12-18T20:22:01.312Z",
+ "lidoEmLisboa": "2026-12-18 20:22",
+ "postosLidos": 3150,
  "minPostos": 20,
  "mediaOficial": {
   "data": "2026-12-14",
   "diferenca": {
-   "gasoleo": 0.0595,
-   "gasolina": 0.0512
+   "gasoleo": 0.0587,
+   "gasolina": 0.0507
   }
  },
  "gasoleo": {
   "id": 2101,
   "nome": "Gasóleo simples",
   "diasValidos": 8,
-  "postos": 2889,
+  "postos": 2895,
   "postosIlhas": 0,
-  "semPrecoRecente": 8,
+  "semPrecoRecente": 10,
   "precosImplausiveis": 0,
-  "media": 1.9825,
+  "media": 1.9817,
   "mediana": 1.999,
   "minimo": 1.719,
   "maximo": 2.199,
@@ -32,8 +32,8 @@
    ],
    [
     "INTERMARCHÉ",
-    216,
-    1.8658
+    217,
+    1.8657
    ],
    [
     "AUCHAN",
@@ -57,23 +57,23 @@
    ],
    [
     "Genérico",
-    220,
+    223,
     1.9558
    ],
    [
     "MOEVE",
     105,
-    1.9774
-   ],
-   [
-    "CEPSA",
-    133,
-    1.9789
+    1.9773
    ],
    [
     "FREITAS",
     60,
-    1.9791
+    1.9784
+   ],
+   [
+    "CEPSA",
+    133,
+    1.9786
    ],
    [
     "ALVES BANDEIRA",
@@ -82,8 +82,8 @@
    ],
    [
     "GALP",
-    623,
-    2.0098
+    624,
+    2.0079
    ],
    [
     "SHELL",
@@ -91,129 +91,129 @@
     2.0121
    ],
    [
-    "REPSOL",
-    465,
-    2.0186
+    "GASPE",
+    27,
+    2.0129
    ],
    [
-    "GASPE",
-    29,
-    2.0191
+    "REPSOL",
+    468,
+    2.0179
    ],
    [
     "BP",
     465,
-    2.0326
+    2.0323
    ]
   ],
   "distritos": [
    [
     "Aveiro",
-    228,
-    1.9664,
+    229,
+    1.9652,
     1.719
    ],
    [
     "Beja",
     83,
-    1.9966,
+    1.9962,
     1.834
    ],
    [
     "Braga",
     248,
-    1.9698,
+    1.9696,
     1.779
    ],
    [
     "Bragança",
-    69,
-    2.0012,
+    68,
+    1.9993,
     1.859
    ],
    [
     "Castelo Branco",
     76,
-    1.9721,
+    1.972,
     1.829
    ],
    [
     "Coimbra",
     143,
-    1.9805,
+    1.9782,
     1.759
    ],
    [
     "Évora",
-    73,
-    2.0043,
+    74,
+    2.0056,
     1.873
    ],
    [
     "Faro",
     174,
-    1.9927,
+    1.9917,
     1.759
    ],
    [
     "Guarda",
     94,
-    1.9869,
+    1.9865,
     1.759
    ],
    [
     "Leiria",
-    216,
+    219,
     1.9721,
     1.791
    ],
    [
     "Lisboa",
-    347,
-    1.9986,
+    350,
+    1.9979,
     1.814
    ],
    [
     "Portalegre",
-    45,
-    1.9968,
+    44,
+    1.9939,
     1.859
    ],
    [
     "Porto",
-    411,
-    1.9766,
+    412,
+    1.9757,
     1.719
    ],
    [
     "Santarém",
     208,
-    1.9767,
+    1.976,
     1.719
    ],
    [
     "Setúbal",
-    180,
-    1.986,
+    179,
+    1.9858,
     1.759
    ],
    [
     "Viana do Castelo",
     66,
-    1.9727,
+    1.9725,
     1.739
    ],
    [
     "Vila Real",
     79,
-    1.9989,
+    1.9961,
     1.859
    ],
    [
     "Viseu",
     149,
     1.9822,
-    1.829
+    1.814
    ]
   ]
  },
@@ -221,12 +221,12 @@
   "id": 3201,
   "nome": "Gasolina simples 95",
   "diasValidos": 8,
-  "postos": 3058,
+  "postos": 3063,
   "postosIlhas": 0,
-  "semPrecoRecente": 8,
+  "semPrecoRecente": 10,
   "precosImplausiveis": 0,
-  "media": 1.8882,
-  "mediana": 1.904,
+  "media": 1.8877,
+  "mediana": 1.9,
   "minimo": 1.595,
   "maximo": 2.124,
   "lista": [
@@ -237,8 +237,8 @@
    ],
    [
     "INTERMARCHÉ",
-    216,
-    1.7809
+    217,
+    1.7811
    ],
    [
     "AUCHAN",
@@ -263,7 +263,7 @@
    [
     "CEPSA",
     133,
-    1.87
+    1.8703
    ],
    [
     "MOEVE",
@@ -272,13 +272,13 @@
    ],
    [
     "Genérico",
-    208,
-    1.8741
+    211,
+    1.875
    ],
    [
     "FREITAS",
     60,
-    1.894
+    1.8934
    ],
    [
     "SHELL",
@@ -287,13 +287,13 @@
    ],
    [
     "REPSOL",
-    464,
-    1.9148
+    467,
+    1.9144
    ],
    [
     "GALP",
     615,
-    1.9174
+    1.9158
    ],
    [
     "ALVES BANDEIRA",
@@ -302,122 +302,122 @@
    ],
    [
     "GASPE",
-    29,
-    1.9314
+    27,
+    1.9291
    ],
    [
     "BP",
     462,
-    1.9382
+    1.9378
    ]
   ],
   "distritos": [
    [
     "Aveiro",
     251,
-    1.8752,
+    1.8746,
     1.639
    ],
    [
     "Beja",
     79,
-    1.9136,
+    1.9132,
     1.714
    ],
    [
     "Braga",
     267,
-    1.8729,
+    1.8727,
     1.698
    ],
    [
     "Bragança",
-    67,
-    1.9075,
+    66,
+    1.9062,
     1.769
    ],
    [
     "Castelo Branco",
     81,
-    1.8854,
+    1.8852,
     1.729
    ],
    [
     "Coimbra",
     149,
-    1.8899,
+    1.8876,
     1.669
    ],
    [
     "Évora",
-    76,
-    1.9032,
+    77,
+    1.9027,
     1.76
    ],
    [
     "Faro",
     182,
-    1.8985,
+    1.8976,
     1.679
    ],
    [
     "Guarda",
     96,
-    1.8952,
+    1.8949,
     1.595
    ],
    [
     "Leiria",
-    230,
-    1.8798,
+    233,
+    1.8803,
     1.651
    ],
    [
     "Lisboa",
-    366,
-    1.903,
+    369,
+    1.9024,
     1.679
    ],
    [
     "Portalegre",
-    48,
-    1.8989,
+    47,
+    1.8977,
     1.779
    ],
    [
     "Porto",
-    446,
-    1.8804,
+    447,
+    1.88,
     1.638
    ],
    [
     "Santarém",
     217,
-    1.884,
+    1.8837,
     1.639
    ],
    [
     "Setúbal",
-    193,
-    1.8889,
+    192,
+    1.8888,
     1.679
    ],
    [
     "Viana do Castelo",
     71,
-    1.8812,
+    1.8811,
     1.665
    ],
    [
     "Vila Real",
     83,
-    1.8997,
+    1.8984,
     1.779
    ],
    [
     "Viseu",
     156,
-    1.8887,
+    1.8888,
     1.739
    ]
   ]
@@ -426,11 +426,11 @@
   "id": 1120,
   "nome": "GPL Auto",
   "diasValidos": 31,
-  "postos": 433,
+  "postos": 434,
   "postosIlhas": 0,
   "semPrecoRecente": 0,
   "precosImplausiveis": 0,
-  "media": 1.1059,
+  "media": 1.1062,
   "mediana": 1.119,
   "minimo": 0.93,
   "maximo": 1.259,
@@ -462,8 +462,8 @@
    ],
    [
     "REPSOL",
-    104,
-    1.1354
+    105,
+    1.1363
    ],
    [
     "BP",
@@ -528,8 +528,8 @@
    ],
    [
     "Leiria",
-    33,
-    1.0898,
+    34,
+    1.0921,
     0.93
    ],
    [
@@ -553,7 +553,7 @@
    [
     "Santarém",
     29,
-    1.1249,
+    1.127,
     0.999
    ],
    [
