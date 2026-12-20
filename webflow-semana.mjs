@@ -157,6 +157,7 @@ function dataset(D, range) {
     dateModified: D.atualizado,
     inLanguage: 'pt-PT',
     isAccessibleForFree: true,
+    license: 'https://creativecommons.org/licenses/by/4.0/',
     creator: ORG,
     variableMeasured: ['Variação prevista do preço médio do gasóleo simples (cêntimos por litro)', 'Variação prevista do preço médio da gasolina 95 simples (cêntimos por litro)'],
     distribution: { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: DADOS_URL }
