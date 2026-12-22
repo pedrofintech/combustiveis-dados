@@ -1,22 +1,14 @@
 {
-  "atualizado": "2026-12-21",
+  "atualizado": "2026-12-22",
   "semanaInicio": "2026-12-21",
   "semanaFim": "2026-12-27",
   "gasoleo": {
     "atual": 1.923,
-    "variacao": -0.015,
-    "intervalo": {
-      "min": -2,
-      "max": -1
-    }
+    "variacao": -0.017
   },
   "gasolina": {
     "atual": 1.837,
-    "variacao": -0.007,
-    "intervalo": {
-      "min": -1.5,
-      "max": 0.5
-    }
+    "variacao": -0.005
   },
   "isp": {
     "portaria": "Portaria n.º 345-C/2026/1, de 14 de agosto",
@@ -46,12 +38,11 @@
     },
     {
       "semana": "21/12",
-      "gasolina": 1.83,
-      "gasoleo": 1.908,
-      "previsto": true
+      "gasolina": 1.832,
+      "gasoleo": 1.906
     }
   ],
-  "fonte": "modelo-proprio",
+  "fonte": "dgeg-confirmado",
   "baseConfirmada": true,
   "modelo": {
     "janelaCompleta": true,
@@ -162,6 +153,11 @@
       "data": "2026-12-14",
       "gasolina": 1.837,
       "gasoleo": 1.923
+    },
+    {
+      "data": "2026-12-21",
+      "gasolina": 1.832,
+      "gasoleo": 1.906
     }
   ],
   "fiscalidade": {
@@ -182,36 +178,23 @@
     }
   },
   "placar": {
-    "atualizado": "2026-12-21",
-    "semanas": 16,
-    "semanasComSetor": 15,
+    "atualizado": "2026-12-22",
+    "semanas": 17,
+    "semanasComSetor": 16,
     "gasoleo": {
-      "erroMedioModelo": 1.88,
-      "erroMedioSetor": 2.35
+      "erroMedioModelo": 1.78,
+      "erroMedioSetor": 2.22
     },
     "gasolina": {
-      "erroMedioModelo": 2.06,
-      "erroMedioSetor": 2.13
+      "erroMedioModelo": 1.95,
+      "erroMedioSetor": 2.06
     },
     "vitorias": {
-      "modelo": 14,
+      "modelo": 16,
       "setor": 14,
       "empates": 2
     },
     "ultimas": [
-      {
-        "semana": "2026-10-26",
-        "gasoleo": {
-          "modelo": -0.1,
-          "setor": 1,
-          "real": 1.4
-        },
-        "gasolina": {
-          "modelo": -2,
-          "setor": -8,
-          "real": -5.9
-        }
-      },
       {
         "semana": "2026-11-02",
         "gasoleo": {
@@ -302,6 +285,19 @@
           "setor": -1.5,
           "real": -0.6
         }
+      },
+      {
+        "semana": "2026-12-21",
+        "gasoleo": {
+          "modelo": -1.5,
+          "setor": -2,
+          "real": -1.7
+        },
+        "gasolina": {
+          "modelo": -0.7,
+          "setor": -1.5,
+          "real": -0.5
+        }
       }
     ]
   },
@@ -318,5 +314,11 @@
       "variacao": -0.015,
       "preco": null
     }
+  },
+  "confirmacao": {
+    "data": "2026-12-21",
+    "gasoleo": 1.906,
+    "gasolina": 1.832,
+    "fonte": "dgeg"
   }
 }
