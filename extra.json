@@ -1,32 +1,18 @@
 {
- "atualizado": "2026-12-22",
+ "atualizado": "2026-12-23",
  "eficiente": {
-  "semana": "7 a 13 de dezembro",
-  "inicio": "2026-12-07",
-  "fonte": "https://www.erse.pt/media/paznuetu/relatório-semanal-07dez-13dez.pdf",
+  "semana": "21 a 27 de dezembro",
+  "inicio": "2026-12-21",
+  "fonte": "https://www.erse.pt/media/u3djatju/relatório-semanal-21dez-27dez.pdf",
   "gasolina": {
-   "pvp": 1.887,
-   "semImpostos": 0.907,
-   "variacaoPct": 1.8
+   "pvp": 1.87,
+   "semImpostos": 0.887,
+   "variacaoPct": -0.3
   },
   "gasoleo": {
-   "pvp": 2.022,
-   "semImpostos": 1.177
-  },
-  "anterior": {
-   "semana": "30 de novembro a 6 de dezembro",
-   "gasolina": {
-    "porticoCent": 3.0,
-    "porticoPct": 1.6,
-    "descontosCent": -3.5,
-    "descontosPct": -1.9
-   },
-   "gasoleo": {
-    "porticoCent": 4.1,
-    "porticoPct": 2.0,
-    "descontosCent": -4.1,
-    "descontosPct": -2.1
-   }
+   "pvp": 1.947,
+   "semImpostos": 1.1,
+   "variacaoPct": -0.4
   }
  },
  "marcas": {
@@ -195,5 +181,5 @@
    ]
   }
  },
- "eficiente_lido": "2026-12-08"
+ "eficiente_lido": "2026-12-23"
 }
