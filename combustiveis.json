@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-22",
+  "atualizado": "2026-12-23",
   "semanaInicio": "2026-12-21",
   "semanaFim": "2026-12-27",
   "gasoleo": {
@@ -178,7 +178,7 @@
     }
   },
   "placar": {
-    "atualizado": "2026-12-22",
+    "atualizado": "2026-12-23",
     "semanas": 17,
     "semanasComSetor": 16,
     "gasoleo": {
@@ -302,7 +302,7 @@
     ]
   },
   "espelho": {
-    "lidoEm": "2026-12-21",
+    "lidoEm": "2026-12-23",
     "semanaInicio": "2026-12-21",
     "semanaFim": "2026-12-27",
     "fonte": "precocombustiveis.pt via r.jina.ai (com ISP)",
