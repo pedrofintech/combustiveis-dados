@@ -1,26 +1,26 @@
 {
-  "geradoEm": "2026-12-23T23:54:38.631Z",
-  "semanaAlvo": "2026-12-21",
-  "modo": "em-vigor",
+  "geradoEm": "2026-12-24T12:58:03.852Z",
+  "semanaAlvo": "2026-12-28",
+  "modo": "previsao",
   "gasoleo": {
-    "variacao": -1.5,
-    "min": -2,
-    "max": -1
+    "variacao": 2.4,
+    "min": 1.5,
+    "max": 3.5
   },
   "gasolina": {
-    "variacao": -0.7,
-    "min": -1.5,
-    "max": 0.5
+    "variacao": 2.3,
+    "min": 1,
+    "max": 4
   },
-  "janelaCompleta": true,
+  "janelaCompleta": false,
   "kUsado": {
     "gasoleo": 1.04,
     "gasolina": 1.04
   },
-  "diasDeCotacoes": 5,
+  "diasDeCotacoes": 4,
   "deltaCotacoesCts": {
-    "gasoleo": -1.46,
-    "gasolina": -0.65
+    "gasoleo": 2.3,
+    "gasolina": 2.24
   },
   "k": {
     "gasoleo": 1.04,
@@ -32,9 +32,9 @@
     "cambio": "frankfurter"
   },
   "mirror": {
-    "gasoleo": -2,
-    "gasolina": -1.5,
-    "semanaInicio": "2026-12-21",
+    "gasoleo": 3,
+    "gasolina": 1.5,
+    "semanaInicio": "2026-12-28",
     "fonte": "precocombustiveis.pt via r.jina.ai (com ISP)"
   }
 }
