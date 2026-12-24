@@ -1,9 +1,9 @@
 {
  "_nota": "Escrito pelo dgeg-postos.mjs com os preços dos postos lidos na API da DGEG. Médias e listas são cálculo do Literacia Financeira, não informação produzida pela DGEG. Na página citar a DGEG com a data e a hora da leitura (lidoEmLisboa). Médias nacionais e por marca: só Portugal continental.",
  "fonte": "DGEG - Direção-Geral de Energia e Geologia, portal Preços dos Combustíveis Online (https://precoscombustiveis.dgeg.gov.pt/)",
- "lidoEm": "2026-12-24T13:02:59.178Z",
- "lidoEmLisboa": "2026-12-24 13:02",
- "postosLidos": 3047,
+ "lidoEm": "2026-12-24T20:02:45.725Z",
+ "lidoEmLisboa": "2026-12-24 20:02",
+ "postosLidos": 3049,
  "minPostos": 20,
  "mediaOficial": {
   "data": "2026-12-21",
@@ -16,12 +16,12 @@
   "id": 2101,
   "nome": "Gasóleo simples",
   "diasValidos": 8,
-  "postos": 2689,
+  "postos": 2688,
   "postosIlhas": 0,
-  "semPrecoRecente": 120,
+  "semPrecoRecente": 123,
   "precosImplausiveis": 0,
   "media": 1.977,
-  "mediana": 1.999,
+  "mediana": 1.998,
   "minimo": 1.699,
   "maximo": 2.169,
   "lista": [
@@ -47,13 +47,13 @@
    ],
    [
     "PRIO",
-    34,
-    1.9253
+    33,
+    1.9231
    ],
    [
     "Genérico",
-    185,
-    1.9427
+    184,
+    1.9426
    ],
    [
     "CEPSA",
@@ -67,8 +67,8 @@
    ],
    [
     "MOEVE",
-    103,
-    1.9673
+    104,
+    1.9675
    ],
    [
     "GASPE",
@@ -87,7 +87,7 @@
    ],
    [
     "GALP",
-    605,
+    604,
     2.0025
    ],
    [
@@ -97,21 +97,21 @@
    ],
    [
     "BP",
-    445,
-    2.0248
+    446,
+    2.0247
    ]
   ],
   "distritos": [
    [
     "Aveiro",
-    211,
-    1.9606,
+    210,
+    1.9604,
     1.699
    ],
    [
     "Beja",
     74,
-    1.9878,
+    1.9876,
     1.824
    ],
    [
@@ -129,7 +129,7 @@
    [
     "Castelo Branco",
     70,
-    1.9726,
+    1.9741,
     1.819
    ],
    [
@@ -152,13 +152,13 @@
    ],
    [
     "Guarda",
-    86,
-    1.9789,
+    85,
+    1.9787,
     1.829
    ],
    [
     "Leiria",
-    199,
+    200,
     1.9691,
     1.769
    ],
@@ -176,7 +176,7 @@
    ],
    [
     "Porto",
-    395,
+    396,
     1.9737,
     1.699
    ],
@@ -189,7 +189,7 @@
    [
     "Setúbal",
     177,
-    1.9783,
+    1.9784,
     1.727
    ],
    [
@@ -200,14 +200,14 @@
    ],
    [
     "Vila Real",
-    71,
-    1.9846,
-    1.849
+    70,
+    1.9827,
+    1.759
    ],
    [
     "Viseu",
     140,
-    1.9721,
+    1.972,
     1.814
    ]
   ]
@@ -218,7 +218,7 @@
   "diasValidos": 8,
   "postos": 2855,
   "postosIlhas": 0,
-  "semPrecoRecente": 121,
+  "semPrecoRecente": 123,
   "precosImplausiveis": 0,
   "media": 1.8868,
   "mediana": 1.899,
@@ -251,18 +251,18 @@
     1.8632
    ],
    [
-    "MOEVE",
-    103,
-    1.8676
-   ],
-   [
     "PRIO",
     232,
     1.8678
    ],
    [
     "Genérico",
-    175,
+    174,
+    1.8679
+   ],
+   [
+    "MOEVE",
+    104,
     1.8679
    ],
    [
@@ -287,8 +287,8 @@
    ],
    [
     "GALP",
-    598,
-    1.9128
+    597,
+    1.9127
    ],
    [
     "ALVES BANDEIRA",
@@ -297,8 +297,8 @@
    ],
    [
     "BP",
-    440,
-    1.9351
+    441,
+    1.935
    ]
   ],
   "distritos": [
@@ -329,7 +329,7 @@
    [
     "Castelo Branco",
     71,
-    1.8851,
+    1.8867,
     1.729
    ],
    [
@@ -352,13 +352,13 @@
    ],
    [
     "Guarda",
-    88,
+    87,
     1.8926,
     1.724
    ],
    [
     "Leiria",
-    213,
+    214,
     1.8805,
     1.651
    ],
@@ -376,14 +376,14 @@
    ],
    [
     "Porto",
-    431,
+    432,
     1.8832,
     1.638
    ],
    [
     "Santarém",
     194,
-    1.8798,
+    1.8797,
     1.639
    ],
    [
@@ -400,14 +400,14 @@
    ],
    [
     "Vila Real",
-    74,
-    1.8948,
-    1.769
+    73,
+    1.893,
+    1.679
    ],
    [
     "Viseu",
     147,
-    1.8826,
+    1.8825,
     1.739
    ]
   ]
@@ -416,11 +416,11 @@
   "id": 1120,
   "nome": "GPL Auto",
   "diasValidos": 31,
-  "postos": 407,
+  "postos": 409,
   "postosIlhas": 0,
   "semPrecoRecente": 0,
   "precosImplausiveis": 0,
-  "media": 1.1122,
+  "media": 1.112,
   "mediana": 1.129,
   "minimo": 0.948,
   "maximo": 1.259,
@@ -447,13 +447,13 @@
    ],
    [
     "REPSOL",
-    107,
-    1.1363
+    108,
+    1.1364
    ],
    [
     "BP",
-    48,
-    1.1465
+    49,
+    1.1435
    ]
   ],
   "distritos": [
@@ -483,8 +483,8 @@
    ],
    [
     "Castelo Branco",
-    12,
-    1.1495,
+    13,
+    1.1491,
     1.125
    ],
    [
@@ -513,8 +513,8 @@
    ],
    [
     "Leiria",
-    31,
-    1.1006,
+    32,
+    1.0974,
     0.96
    ],
    [
