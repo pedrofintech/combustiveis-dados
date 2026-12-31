@@ -12,6 +12,8 @@ on:
   push:
     # Corre logo quando o modelo ou o leitor da DGEG mudam, ou quando uma leitura oficial é registada à mão
     # no override.json, para a página não ficar à espera da hora seguinte.
+    # Só no main: um push num ramo de teste corria esta Action com o código do ramo e escrevia no CMS ao vivo.
+    branches: [main]
     paths:
       - 'previsao-propria.mjs'
       - 'dgeg-oficial.mjs'

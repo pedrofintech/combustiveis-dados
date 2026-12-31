@@ -9,6 +9,7 @@ on:
     # para os dois workflows nunca fazerem push ao mesmo tempo. A ERSE publica o relatório à segunda ou terça.
     - cron: "41 21 * * *"
   push:
+    branches: [main]
     paths:
       - "atualizar_extra.py"
       - ".github/workflows/atualizar-extra.yml"

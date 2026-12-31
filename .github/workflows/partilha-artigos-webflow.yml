@@ -12,6 +12,7 @@ on:
     - cron: '41 6 * * *'
     - cron: '41 14 * * *'
   push:
+    branches: [main]
     paths:
       - 'webflow-partilha-artigos.mjs'
       - '.github/workflows/partilha-artigos-webflow.yml'
