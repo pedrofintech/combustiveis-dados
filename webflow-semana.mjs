@@ -180,14 +180,14 @@ export function camposDoItem(D, hoje = hojeLisboa()) {
   const emCurso = hoje >= D.semanaInicio;              // igual ao emCurso() do embed "fase da semana"
   const m = miolo(D);
 
-  // H1 sempre sobre a próxima semana, que é o que as pessoas pesquisam. De sexta a domingo leva
-  // a semana da previsão ("(30 de novembro a 6 de dezembro)"). De segunda a quinta fica sem data,
-  // porque a previsão seguinte só sai à quinta-feira: o "(em vigor: ...)" que esteve aqui desde
+  // H1 sempre sobre a próxima semana, que é o que as pessoas pesquisam. De quarta a domingo leva
+  // a semana da previsão ("(30 de novembro a 6 de dezembro)"). À segunda e à terça fica sem data,
+  // porque a previsão seguinte só sai à quarta-feira: o "(em vigor: ...)" que esteve aqui desde
   // 19/10/2026 coincidiu com a queda de cliques no Search Console nas pesquisas "próxima semana".
   // Sem data também se o JSON tiver mais de 12 dias.
   const titulo = !fresca || emCurso ? BASE : `${BASE} (${range})`;
   const frase = emCurso
-    ? `Esta semana, de <strong>${range}</strong>, os preços em vigor refletem ${m}. A previsão para a próxima semana sai na quinta-feira.`
+    ? `Esta semana, de <strong>${range}</strong>, os preços em vigor refletem ${m}. A previsão para a próxima semana sai na quarta-feira.`
     : `Nova semana, novos preços: para <strong>${range}</strong>, o nosso modelo aponta para ${m}.`;
 
   let nota;

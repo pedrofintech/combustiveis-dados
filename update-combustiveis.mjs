@@ -244,7 +244,7 @@ const labelPrev = ddmm(d.semanaInicio);
 if (labelAtual !== labelPrev) {
   upsert(labelAtual, dados.gasolina.atual, dados.gasoleo.atual, false);
 }
-/* "previsto" so faz sentido enquanto a semana ainda nao comecou (5a a domingo).
+/* "previsto" so faz sentido enquanto a semana ainda nao comecou (4a a domingo).
    Assim que ja estamos dentro dela (2a em diante), a linha deixa de levar o
    rotulo "(previsto)" no grafico e na tabela - passa a ser a semana em vigor. */
 const semanaJaComecou = iso(hoje) >= d.semanaInicio;
