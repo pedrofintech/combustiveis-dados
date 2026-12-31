@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-31T12:45:07.559Z",
+  "geradoEm": "2026-12-31T12:50:36.840Z",
   "semanaAlvo": "2027-01-04",
   "modo": "previsao",
   "gasoleo": {
@@ -32,9 +32,9 @@
     "cambio": "frankfurter"
   },
   "mirror": {
-    "gasoleo": 3,
+    "gasoleo": -2.5,
     "gasolina": 1.5,
-    "semanaInicio": "2026-12-28",
+    "semanaInicio": "2027-01-04",
     "fonte": "precocombustiveis.pt via r.jina.ai (com ISP)"
   }
 }

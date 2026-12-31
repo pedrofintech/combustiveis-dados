@@ -316,12 +316,12 @@
     ]
   },
   "espelho": {
-    "lidoEm": "2026-12-30",
-    "semanaInicio": "2026-12-28",
-    "semanaFim": "2027-01-03",
+    "lidoEm": "2026-12-31",
+    "semanaInicio": "2027-01-04",
+    "semanaFim": "2027-01-10",
     "fonte": "precocombustiveis.pt via r.jina.ai (com ISP)",
     "gasoleo": {
-      "variacao": 0.03,
+      "variacao": -0.025,
       "preco": null
     },
     "gasolina": {
