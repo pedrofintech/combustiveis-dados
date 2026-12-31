@@ -4,7 +4,7 @@
   "semanaFim": "2027-01-10",
   "gasoleo": {
     "atual": 1.92,
-    "variacao": -0.042,
+    "variacao": -0.041,
     "intervalo": {
       "min": -5.5,
       "max": -2.5
@@ -47,7 +47,7 @@
     {
       "semana": "04/01",
       "gasolina": 1.842,
-      "gasoleo": 1.878,
+      "gasoleo": 1.879,
       "previsto": true
     }
   ],
