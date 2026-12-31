@@ -1,14 +1,14 @@
 {
-  "geradoEm": "2026-12-31T18:05:50.830Z",
+  "geradoEm": "2026-12-31T19:06:02.221Z",
   "semanaAlvo": "2027-01-04",
   "modo": "previsao",
   "gasoleo": {
-    "variacao": -4.1,
+    "variacao": -4.2,
     "min": -5.5,
     "max": -2.5
   },
   "gasolina": {
-    "variacao": -0.1,
+    "variacao": -0.2,
     "min": -1.5,
     "max": 1.5
   },
@@ -19,8 +19,8 @@
   },
   "diasDeCotacoes": 4,
   "deltaCotacoesCts": {
-    "gasoleo": -3.99,
-    "gasolina": -0.14
+    "gasoleo": -4.02,
+    "gasolina": -0.15
   },
   "k": {
     "gasoleo": 1.04,
