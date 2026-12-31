@@ -1,14 +1,22 @@
 {
-  "atualizado": "2026-12-30",
-  "semanaInicio": "2026-12-28",
-  "semanaFim": "2027-01-03",
+  "atualizado": "2026-12-31",
+  "semanaInicio": "2027-01-04",
+  "semanaFim": "2027-01-10",
   "gasoleo": {
-    "atual": 1.906,
-    "variacao": 0.014
+    "atual": 1.92,
+    "variacao": -0.044,
+    "intervalo": {
+      "min": -6,
+      "max": -3
+    }
   },
   "gasolina": {
-    "atual": 1.832,
-    "variacao": 0.011
+    "atual": 1.843,
+    "variacao": -0.002,
+    "intervalo": {
+      "min": -1.5,
+      "max": 1.5
+    }
   },
   "isp": {
     "portaria": "Portaria n.º 345-C/2026/1, de 14 de agosto",
@@ -16,11 +24,6 @@
     "gasolina": 49.61
   },
   "historico": [
-    {
-      "semana": "30/11",
-      "gasolina": 1.823,
-      "gasoleo": 1.986
-    },
     {
       "semana": "07/12",
       "gasolina": 1.843,
@@ -40,9 +43,15 @@
       "semana": "28/12",
       "gasolina": 1.843,
       "gasoleo": 1.92
+    },
+    {
+      "semana": "04/01",
+      "gasolina": 1.841,
+      "gasoleo": 1.876,
+      "previsto": true
     }
   ],
-  "fonte": "dgeg-confirmado",
+  "fonte": "modelo-proprio",
   "baseConfirmada": true,
   "modelo": {
     "janelaCompleta": false,
@@ -53,11 +62,11 @@
     },
     "fontes": {
       "gasoleo": "yahoo HO=F",
-      "gasolina": "yahoo RBF27.NYM",
+      "gasolina": "yahoo RBG27.NYM",
       "cambio": "frankfurter"
     }
   },
-  "baseData": "2026-12-21",
+  "baseData": "2026-12-28",
   "historicoOficial": [
     {
       "data": "2026-08-10",
@@ -183,7 +192,7 @@
     }
   },
   "placar": {
-    "atualizado": "2026-12-30",
+    "atualizado": "2026-12-31",
     "semanas": 18,
     "semanasComSetor": 17,
     "gasoleo": {
@@ -319,11 +328,5 @@
       "variacao": 0.015,
       "preco": null
     }
-  },
-  "confirmacao": {
-    "data": "2026-12-28",
-    "gasoleo": 1.92,
-    "gasolina": 1.843,
-    "fonte": "dgeg"
   }
 }
