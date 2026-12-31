@@ -1,4 +1,4 @@
-// previsao-propria.mjs v2.6 - o modelo proprio ALIMENTA a pagina (combustiveis.json).
+// previsao-propria.mjs v2.7 - o modelo proprio ALIMENTA a pagina (combustiveis.json).
 // Corre a seguir ao update-combustiveis.mjs (espelho) e ao dgeg-oficial.mjs (leituras oficiais), antes do placar.mjs e do posprocessar-isp.mjs.
 // Se o modelo falhar por qualquer razao, nao toca no combustiveis.json: a pagina fica com os dados do espelho.
 //
@@ -9,8 +9,13 @@
 // cambio EUR/USD do BCE. O efeito das portarias do ISP entra pelo override.json (revisao de terca-feira).
 // Fontes de cotacoes com cadeia de transportes (direto, r.jina.ai, allorigins) porque o stooq bloqueia
 // os runners do GitHub e o Yahoo limita pedidos. Basta uma fonte responder.
-// Calendario: qui-dom = previsao para a proxima segunda (janela parcial que se completa ate sexta);
-// seg-qua = semana em vigor (estimativa a partir da semana anterior completa, ate a confirmacao DGEG entrar).
+// Calendario: qua-dom = previsao para a proxima segunda (janela parcial que se completa ate sexta);
+// seg-ter = semana em vigor (estimativa a partir da semana anterior completa, ate a confirmacao DGEG entrar).
+//
+// v2.7 (31 dez 2026) - PREVISAO A PARTIR DE QUARTA: a previsao para a segunda-feira seguinte passa a sair a quarta-feira
+//    (era a quinta), porque ha quem publique valores a quarta. A quarta a janela tem 2 a 3 dias de cotacoes, por isso o
+//    numero mexe mais ate sexta do que o de quinta; o intervalo ja leva a folga de janela parcial. O placar nao muda:
+//    continua a medir a previsao que estava publicada de sexta a domingo (fecho do log na primeira execucao de segunda).
 //
 // v2.6 (1 out 2026) - BASE PROVISORIA: a leitura oficial de 28 set nao foi registada e a pagina ficou a mostrar como preco atual
 //    o de 21 set, com a previsao de 5 out somada a essa base de ha duas semanas. Agora, quando falta a leitura oficial da(s)
@@ -261,12 +266,12 @@ async function registarNoLog(snap) {
 async function principal() {
   const dow = hoje.getDay();
   const segAtual = segundaDaSemana(hoje);
-  const modoPrevisao = dow >= 4 || dow === 0; // qui..dom: prever a proxima segunda
+  const modoPrevisao = dow >= 3 || dow === 0; // qua..dom: prever a proxima segunda (ate v2.6 era qui..dom)
   const alvo = modoPrevisao ? somaDias(segAtual, 7) : segAtual;
   const janIni = somaDias(alvo, -7), janFim = somaDias(alvo, -3); // semana de cotacoes que determina o alvo
   const antIni = somaDias(alvo, -14), antFim = somaDias(alvo, -10);
   const desde = somaDias(alvo, -28); // quatro semanas: chega para estimar ate duas segundas-feiras sem leitura oficial
-  console.log("previsao-propria v2.6: alvo " + iso(alvo) + " (" + (modoPrevisao ? "previsao" : "semana em vigor") + ")");
+  console.log("previsao-propria v2.7: alvo " + iso(alvo) + " (" + (modoPrevisao ? "previsao" : "semana em vigor") + ")");
 
   const stooqUrl = (s) => "https://stooq.com/q/d/l/?s=" + s + "&d1=" + compacta(desde) + "&d2=" + compacta(hoje) + "&i=d";
   const yahooUrl = (s, host) => "https://" + host + ".finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(s) + "?range=1mo&interval=1d";
