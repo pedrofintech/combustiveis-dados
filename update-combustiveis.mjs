@@ -88,7 +88,15 @@ function parseSemana(texto) {
     const mes2 = MESES.indexOf(m[4].toLowerCase());
     const mes1 = m[2] ? MESES.indexOf(m[2].toLowerCase()) : mes2;
     if (mes1 < 0 || mes2 < 0) continue;
-    const ano = hojeLisboa().getFullYear();
+    /* FIX 2026-12-31: a fonte não escreve o ano. Com o ano corrente, a 31 de dezembro a semana
+       "4 a 10 janeiro" ficava 2026-01-04, a guarda "semana antiga" recusava-a e a previsão do
+       setor não entrava no espelho. Usa-se o ano que deixa o início da semana mais perto de hoje:
+       resolve também o caso de 1 a 3 de janeiro com a fonte ainda em "28 dezembro a 3 janeiro". */
+    const h = hojeLisboa();
+    const hojeUTC = Date.UTC(h.getFullYear(), h.getMonth(), h.getDate());
+    const distancia = (a) => Math.abs(Date.UTC(a, mes1, d1) - hojeUTC);
+    let ano = h.getFullYear();
+    for (const a of [ano - 1, ano + 1]) if (distancia(a) < distancia(ano)) ano = a;
     const anoFim = (mes2 < mes1) ? ano + 1 : ano; // dezembro -> janeiro
     const pad = (n) => String(n).padStart(2, '0');
     return { inicio: `${ano}-${pad(mes1 + 1)}-${pad(d1)}`, fim: `${anoFim}-${pad(mes2 + 1)}-${pad(d2)}` };
