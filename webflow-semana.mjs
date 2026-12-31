@@ -120,7 +120,7 @@ function placarHtml(P) {
   const g = P.gasoleo, a = P.gasolina;
   const comSetor = P.semanasComSetor && P.semanasComSetor < P.semanas ? ` (nas ${P.semanasComSetor} semanas em que a registámos)` : '';
   const texto =
-    `Todas as semanas comparamos a nossa previsão com a variação oficial, calculada a partir dos preços médios que a Direção-Geral de Energia e Geologia (DGEG) publica para cada segunda-feira. ` +
+    `Todas as semanas comparamos a nossa previsão com a variação oficial, calculada a partir dos preços médios que a Direção-Geral de Energia e Geologia (DGEG) publica para cada segunda-feira.<br>‍<br>` +
     `Nas últimas ${P.semanas} semanas, a previsão do nosso modelo falhou em média <strong>${cent1(g.erroMedioModelo)} cêntimos por litro no gasóleo</strong> ` +
     `e <strong>${cent1(a.erroMedioModelo)} cêntimos na gasolina 95</strong>. ` +
     (typeof g.erroMedioSetor === 'number' && typeof a.erroMedioSetor === 'number'
