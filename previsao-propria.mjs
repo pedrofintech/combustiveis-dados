@@ -1,4 +1,4 @@
-// previsao-propria.mjs v2.8 - o modelo proprio ALIMENTA a pagina (combustiveis.json).
+// previsao-propria.mjs v2.7 - o modelo proprio ALIMENTA a pagina (combustiveis.json).
 // Corre a seguir ao update-combustiveis.mjs (espelho) e ao dgeg-oficial.mjs (leituras oficiais), antes do placar.mjs e do posprocessar-isp.mjs.
 // Se o modelo falhar por qualquer razao, nao toca no combustiveis.json: a pagina fica com os dados do espelho.
 //
@@ -6,16 +6,14 @@
 // variacao de segunda-feira (leitura DGEG) = k x variacao da media semanal das cotacoes em EUR/L
 // gasoleo: gasoil ICE (USD/t) ou ULSD NY (USD/gal), k = 0.60
 // gasolina: RBOB NY (USD/gal), k = 1.04 (proxy americano - semanas de choque nas margens europeias podem desviar)
-// cambio EUR/USD do BCE. O ISP e a taxa de carbono ja publicados entram pelo efeitoFiscalCts (v2.8).
+// cambio EUR/USD do BCE. O efeito das portarias do ISP entra pelo override.json (revisao de terca-feira).
+// NAO somar a previsao o ISP ou a taxa de carbono ja publicados: o k de 1,04 (em vez de 1,23, o IVA) ja traz o ajuste
+// semanal do ISP. Caso de 4 jan 2027: cotacoes -4,1 cts, o k ja pressupunha +0,78 cts de imposto e o publicado foi +0,86.
+// Somar os +0,86 levou o gasoleo de -4,3 para -3,4 (a v2.8, de 31 dez 2026, foi revertida por isso).
 // Fontes de cotacoes com cadeia de transportes (direto, r.jina.ai, allorigins) porque o stooq bloqueia
 // os runners do GitHub e o Yahoo limita pedidos. Basta uma fonte responder.
 // Calendario: qua-dom = previsao para a proxima segunda (janela parcial que se completa ate sexta);
 // seg-ter = semana em vigor (estimativa a partir da semana anterior completa, ate a confirmacao DGEG entrar).
-//
-// v2.8 (31 dez 2026) - IMPOSTOS JA PUBLICADOS: a previsao passa a somar o que muda no ISP e na taxa de carbono entre a
-//    segunda-feira da base e a do alvo, com IVA. So conta o que esta registado: a tabela da taxa de carbono (taxas-fiscais.mjs)
-//    e o bloco "seguinte" do isp-estado.json. Sem alteracao registada, o resultado e igual ao da v2.7.
-//    Caso que motivou: 4 jan 2027, +0,86 cts no gasoleo e +0,21 na gasolina (Portaria 611-B/2026/1 e taxa de carbono de 2027).
 //
 // v2.7 (31 dez 2026) - PREVISAO A PARTIR DE QUARTA: a previsao para a segunda-feira seguinte passa a sair a quarta-feira
 //    (era a quinta), porque ha quem publique valores a quarta. A quarta a janela tem 2 a 3 dias de cotacoes, por isso o
@@ -44,7 +42,6 @@
 //    com a previsao que estava publicada de sexta a domingo. O real e preenchido depois pelo placar.mjs.
 
 import { readFile, writeFile, appendFile } from "node:fs/promises";
-import { IVA, taxasEm, estadoEmVigor } from "./taxas-fiscais.mjs";
 
 const K = { gasoleo: 1.04, gasolina: 1.04 }; // valores por defeito (fontes Yahoo)
 // Multiplicador por fonte: o gasoil ICE (stooq) foi calibrado a 0.60 no backtest de agosto; o ULSD NY (Yahoo)
@@ -192,16 +189,6 @@ export function calcular(gasoil, rbob, fx, janIni, janFim, antIni, antFim, hojeR
     diasDeCotacoes: Math.min(dG.diasComDados, dGas.diasComDados), deltaCotacoesCts: { gasoleo: arred(dG.delta, 2), gasolina: arred(dGas.delta, 2) } };
 }
 
-// --- efeito fiscal (v2.8): diferenca de ISP + taxa de carbono entre duas segundas-feiras, em cts/L com IVA ---
-// Devolve null quando nao se sabe o ISP da segunda-feira da base (isp-estado.json ja substituido por uma portaria posterior).
-export function efeitoFiscalCts(estado, baseIso, alvoIso) {
-  if (!estado || !/^\d{4}-\d{2}-\d{2}$/.test(String(estado.desde || "")) || estado.desde > baseIso) return null;
-  const antes = { t: taxasEm(baseIso), e: estadoEmVigor(estado, baseIso) }, depois = { t: taxasEm(alvoIso), e: estadoEmVigor(estado, alvoIso) };
-  const imposto = (x, c) => Math.max(x.t[c].ispBase - (x.e[c] || 0) / 1000, 0) + x.t[c].carbono;
-  const dif = (c) => arred((imposto(depois, c) - imposto(antes, c)) * (1 + IVA) * 100, 2);
-  return { gasoleo: dif("gasoleo"), gasolina: dif("gasolina") };
-}
-
 // --- leituras oficiais da DGEG (segunda-feira), por ordem de prioridade: semente < dgeg-oficial.json < override.json ---
 const leituraValida = (o) => !!o && /^\d{4}-\d{2}-\d{2}$/.test(String(o.data || "")) && Number.isFinite(o.gasolina) && Number.isFinite(o.gasoleo) && o.gasolina > 1 && o.gasolina < 3 && o.gasoleo > 1 && o.gasoleo < 3;
 const overrideConfirma = (ov) => !!(ov && ov.semanaInicio && ov.gasoleo && Number.isFinite(ov.gasoleo.atual) && Number.isFinite(ov.gasoleo.variacao) && ov.gasolina && Number.isFinite(ov.gasolina.atual) && Number.isFinite(ov.gasolina.variacao));
@@ -287,7 +274,7 @@ async function principal() {
   const janIni = somaDias(alvo, -7), janFim = somaDias(alvo, -3); // semana de cotacoes que determina o alvo
   const antIni = somaDias(alvo, -14), antFim = somaDias(alvo, -10);
   const desde = somaDias(alvo, -28); // quatro semanas: chega para estimar ate duas segundas-feiras sem leitura oficial
-  console.log("previsao-propria v2.8: alvo " + iso(alvo) + " (" + (modoPrevisao ? "previsao" : "semana em vigor") + ")");
+  console.log("previsao-propria v2.7: alvo " + iso(alvo) + " (" + (modoPrevisao ? "previsao" : "semana em vigor") + ")");
 
   const stooqUrl = (s) => "https://stooq.com/q/d/l/?s=" + s + "&d1=" + compacta(desde) + "&d2=" + compacta(hoje) + "&i=d";
   const yahooUrl = (s, host) => "https://" + host + ".finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(s) + "?range=1mo&interval=1d";
@@ -322,12 +309,6 @@ async function principal() {
     }
   }
   console.log(" modelo: gasoleo " + p.gasoleo.variacao + " [" + p.gasoleo.min + ".." + p.gasoleo.max + "] gasolina " + p.gasolina.variacao + " [" + p.gasolina.min + ".." + p.gasolina.max + "] (janela " + (p.janelaCompleta ? "completa" : "parcial, " + p.diasDeCotacoes + " dias") + ")");
-  let fiscal = null;
-  try { fiscal = efeitoFiscalCts(JSON.parse(await readFile("isp-estado.json", "utf8")), iso(somaDias(alvo, -7)), iso(alvo)); } catch { /* sem isp-estado.json: fica so o modelo */ }
-  if (fiscal && (fiscal.gasoleo || fiscal.gasolina)) {
-    for (const c of ["gasoleo", "gasolina"]) { p[c].variacao = arred(p[c].variacao + fiscal[c]); p[c].min = meioCentimo(p[c].min + fiscal[c]); p[c].max = meioCentimo(p[c].max + fiscal[c]); }
-    console.log(" impostos ja publicados: gasoleo " + ctsTxt(fiscal.gasoleo) + " gasolina " + ctsTxt(fiscal.gasolina) + " cts -> gasoleo " + p.gasoleo.variacao + " gasolina " + p.gasolina.variacao);
-  } else fiscal = null;
   if (Math.abs(p.gasoleo.variacao) > LIMITE_SANIDADE_CTS || Math.abs(p.gasolina.variacao) > LIMITE_SANIDADE_CTS) throw new Error("variacao fora do limite de sanidade - pagina fica com o espelho");
 
   // Espelho (previsao do setor): SO de dados.espelho, escrito pelo update-combustiveis.mjs. Nunca de dados.gasoleo.variacao,
@@ -395,7 +376,6 @@ async function principal() {
     dados.semanaInicio = iso(alvo); dados.semanaFim = iso(somaDias(alvo, 6));
     dados.fonte = "modelo-proprio";
     dados.modelo = { janelaCompleta: p.janelaCompleta, diasDeCotacoes: p.diasDeCotacoes, k: p.kUsado, fontes: { gasoleo: gasoil.id, gasolina: rbob.id, cambio: fxObj.id } };
-    if (fiscal) dados.modelo.efeitoFiscalCts = fiscal;
     delete dados.confirmacao;
     if (dados.notaIsp && (!override || override.semanaInicio !== dados.semanaInicio)) delete dados.notaIsp; // nota orfa de outra semana
   }
