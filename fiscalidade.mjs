@@ -21,24 +21,23 @@
      So muda se o Orcamento do Estado ou uma portaria alterar a base.
 
    - carbono: adicionamento sobre as emissoes de CO2, fixado para todo o
-     ano. Valores de 2026 (DGEG). ATUALIZAR EM JANEIRO DE 2027.
+     ano. A tabela por ano esta no taxas-fiscais.mjs e muda sozinha a
+     1 de janeiro (2026 e 2027 ja la estao; acrescentar 2028 em novembro de 2027).
 
    - desconto extraordinario: vem do isp-estado.json, em euros/1000 litros,
      a atualizar a cada portaria (sexta-feira, Diario da Republica).
      E o mesmo ficheiro que o isp-overlay.mjs vai escrever quando a
      deteccao automatica das portarias ficar pronta.
+     Uma portaria ja publicada que so entra em vigor mais tarde vai no bloco
+     "seguinte" desse ficheiro, com o seu "desde": passa a valer nesse dia.
 
    Nunca parte a pipeline: qualquer erro apenas nao escreve o bloco.
    ══════════════════════════════════════════════════════════════════════ */
 
 import { readFile, writeFile } from "node:fs/promises";
+import { IVA, hojeLisboa, taxasEm, estadoEmVigor } from "./taxas-fiscais.mjs";
 
 const F = "combustiveis.json";
-const IVA = 0.23;
-const TAXAS = {
-  gasolina: { ispBase: 0.49752, csr: 0.087, carbono: 0.15911 },
-  gasoleo:  { ispBase: 0.36160, csr: 0.111, carbono: 0.17334 }
-};
 
 try {
   const dados = JSON.parse(await readFile(F, "utf8"));
@@ -55,7 +54,9 @@ try {
   } catch { /* sem override: segue para o isp-estado.json */ }
 
   if (!fiscalidade) {
-    const isp = JSON.parse(await readFile("isp-estado.json", "utf8"));
+    const hoje = hojeLisboa();
+    const TAXAS = taxasEm(hoje);
+    const isp = estadoEmVigor(JSON.parse(await readFile("isp-estado.json", "utf8")), hoje);
     fiscalidade = {
       iva: IVA,
       emVigor: isp.aproximado ? new Date(isp.desde + "T12:00:00Z").toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) + " (estimativa a partir da decomposicao oficial da ENSE, a aguardar a portaria)" : isp.desde,

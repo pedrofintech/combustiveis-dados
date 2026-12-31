@@ -34,16 +34,11 @@
    ══════════════════════════════════════════════════════════════════════ */
 
 import { readFile, writeFile } from "node:fs/promises";
+import { taxasEm, estadoEmVigor } from "./taxas-fiscais.mjs";
 
 const F = "isp-estado.json";
 const URL_ENSE = "https://www.ense-epe.pt/decomposicao-de-preco/";
 const URL_RSS = "https://files.diariodarepublica.pt/rss/serie1.xml";
-
-/* Mesmas constantes do fiscalidade.mjs. Se mudarem la, mudam aqui. */
-const BASE = {
-  gasolina: { ispBase: 0.49752, carbono: 0.15911 },
-  gasoleo:  { ispBase: 0.36160, carbono: 0.17334 }
-};
 
 const DIAS_ATE_FICAR_VELHO = 8;
 
@@ -103,8 +98,13 @@ function lerRss(xml) {
 }
 
 try {
-  const estado = JSON.parse(await readFile(F, "utf8"));
+  const lido = JSON.parse(await readFile(F, "utf8"));
   const agora = hoje();
+  /* Taxas do dia (a taxa de carbono muda a 1 de janeiro) e estado em vigor: um bloco "seguinte"
+     com data futura fica a espera; a partir do seu "desde" e ele que conta como valor manual. */
+  const BASE = taxasEm(agora);
+  const estado = estadoEmVigor(lido, agora);
+  const pendente = lido.seguinte && estado === lido ? lido.seguinte : null;
 
   const [htmlEnse, xmlRss] = await Promise.all([buscar(URL_ENSE), buscar(URL_RSS)]);
   const ense = lerEnse(htmlEnse);
@@ -144,8 +144,9 @@ try {
     aproximado: true,
     verificado: agora
   };
+  if (pendente) saida.seguinte = pendente;
 
-  if (JSON.stringify(saida) === JSON.stringify(estado)) {
+  if (JSON.stringify(saida) === JSON.stringify(lido)) {
     console.log("isp-overlay: sem alteracoes");
     process.exit(0);
   }
