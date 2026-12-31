@@ -4,15 +4,15 @@
   "semanaFim": "2027-01-10",
   "gasoleo": {
     "atual": 1.92,
-    "variacao": -0.043,
+    "variacao": -0.034,
     "intervalo": {
-      "min": -6,
-      "max": -2.5
+      "min": -5,
+      "max": -1.5
     }
   },
   "gasolina": {
     "atual": 1.843,
-    "variacao": -0.002,
+    "variacao": 0,
     "intervalo": {
       "min": -1.5,
       "max": 1.5
@@ -46,8 +46,8 @@
     },
     {
       "semana": "04/01",
-      "gasolina": 1.841,
-      "gasoleo": 1.877,
+      "gasolina": 1.843,
+      "gasoleo": 1.886,
       "previsto": true
     }
   ],
@@ -64,6 +64,10 @@
       "gasoleo": "yahoo HO=F",
       "gasolina": "yahoo RBG27.NYM",
       "cambio": "frankfurter"
+    },
+    "efeitoFiscalCts": {
+      "gasoleo": 0.86,
+      "gasolina": 0.21
     }
   },
   "baseData": "2026-12-28",
