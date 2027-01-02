@@ -24,11 +24,13 @@ const ITEM_ID = process.env.WEBFLOW_OURO_ITEM_ID || '6b05a5b8684d333d7f87d775';
 const TOKEN = process.env.WEBFLOW_TOKEN || '';
 const PRINT = process.argv.includes('--print');
 const MOCK = process.argv.includes('--mock');
+// Numa branch (ou com --rascunho) o item fica só na versão de trabalho, para ver no staging, e não é publicado.
+const RASCUNHO = process.argv.includes('--rascunho') || (!!process.env.GITHUB_REF_NAME && process.env.GITHUB_REF_NAME !== 'main');
 
 // Fontes: as mesmas do script da página.
 const URL_OURO = 'https://api.gold-api.com/price/XAU';
 const URL_CAMBIO = 'https://api.frankfurter.dev/v1/latest?base=USD&symbols=EUR';
-const URL_FIXINGS = 'https://api.nbp.pl/api/cenyzlota/last/10/?format=json';
+const URL_FIXINGS = 'https://api.nbp.pl/api/cenyzlota/last/12/?format=json'; // 12 fixings: 10 linhas de histórico com variação e folga
 const URL_RESERVA = 'https://cdn.jsdelivr.net/gh/pedrofintech/lf-site-assets@main/ouro-dados.json';
 
 const GRAMA = 31.1034768; // gramas numa onça troy
@@ -131,6 +133,31 @@ function linhasQuilates(D) {
     `<div class="lfc-ouro-tq-cell is-valor">${fmtEuro(D.eurG * t.f)}</div>` +
     '</div>').join('');
 }
+// Últimos 10 dias úteis do fixing (o mesmo histórico do gráfico da página), do mais recente para o mais antigo.
+// Fica no HTML do item para o Google ler o histórico sem correr JavaScript. Sem dados suficientes, o bloco não aparece.
+function blocoHistorico(D) {
+  const h = D.hist || [];
+  if (h.length < 3) return '';
+  const linhas = [];
+  for (let i = h.length - 1; i >= 1 && linhas.length < 10; i--) {
+    const p = h[i].d.split('-');
+    const v = h[i].eur / h[i - 1].eur - 1;
+    linhas.push('<div class="lfc-ouro-tq-row">' +
+      `<div class="lfc-ouro-tq-cell">${p[2]}/${p[1]}/${p[0]}</div>` +
+      `<div class="lfc-ouro-tq-cell is-valor">${fmtEuro(h[i].eur)}</div>` +
+      `<div class="lfc-ouro-tq-cell">${fmtPct(v)}</div>` +
+      '</div>');
+  }
+  return '\n  <p class="lfc-ouro-calc-sub" style="margin:20px 0 0 0">Preço do grama de ouro fino nos últimos ' + linhas.length + ' dias úteis (preço de fixação internacional, convertido a euros ao câmbio do BCE):</p>\n' +
+    '  <div class="lfc-ouro-toques" id="lfc-ouro-historico">\n' +
+    '    <div class="lfc-ouro-tq-head-row">\n' +
+    '      <div class="lfc-ouro-tq-head-cell">Data</div>\n' +
+    '      <div class="lfc-ouro-tq-head-cell">€ por grama (fino)</div>\n' +
+    '      <div class="lfc-ouro-tq-head-cell">Variação diária</div>\n' +
+    '    </div>\n' +
+    '    <div>' + linhas.join('') + '</div>\n' +
+    '  </div>\n';
+}
 function resultado(D) {
   const t = TOQUES[2]; // 19,2 quilates, o botão ativo por defeito; peso por defeito 10 g
   const peso = 10;
@@ -142,7 +169,7 @@ export function camposDoItem(D) {
   const hero = preenche(TPL_HERO, {
     FINO: fmtEuro(D.eurG), PT: fmtEuro(D.eurG * 0.800), CHIPS: chips(D), HEADLINE: frase(D), DATA: dataPT(D.data)
   });
-  const calc = preenche(TPL_CALC, { RESULT: resultado(D), ROWS: linhasQuilates(D) });
+  const calc = preenche(TPL_CALC, { RESULT: resultado(D), ROWS: linhasQuilates(D), HIST: blocoHistorico(D) });
   const faq = preenche(TPL_FAQ, {
     FINO: fmtEuro(D.eurG), PT: fmtEuro(D.eurG * 0.800), V18: fmtEuro(D.eurG * 0.750),
     V18X5: fmtEuro(D.eurG * 0.750 * 5), V192X10: fmtEuro(D.eurG * 0.800 * 10)
@@ -171,7 +198,8 @@ async function getJson(url) {
 }
 async function dadosDoDia() {
   if (MOCK) {
-    return { xauUsd: 3628.699951, usdEur: 0.91416, eurG: 3628.699951 * 0.91416 / GRAMA, data: '2026-11-24', varDia: 0.012687, fonte: 'mock' };
+    return { xauUsd: 3628.699951, usdEur: 0.91416, eurG: 3628.699951 * 0.91416 / GRAMA, data: '2026-11-24', varDia: 0.012687, fonte: 'mock',
+      hist: [104.1, 104.9, 103.8, 105.2, 105.0, 106.3, 105.7, 104.4, 105.9, 106.1, 105.3, 106.65].map((eur, i) => ({ d: `2026-11-${String(9 + i + (i > 4 ? 2 : 0) + (i > 9 ? 2 : 0)).padStart(2, '0')}`, eur })) };
   }
   const inicio = isoDate(new Date(Date.now() - 30 * 86400000));
   const [ouro, cambio, fixings, fx] = await Promise.all([
@@ -189,6 +217,7 @@ async function dadosDoDia() {
   D.eurG = D.xauUsd * D.usdEur / GRAMA;
   const hist = historico(fixings, fx);
   D.varDia = hist.length >= 2 ? hist[hist.length - 1].eur / hist[hist.length - 2].eur - 1 : null;
+  D.hist = hist;
   return D;
 }
 
@@ -235,7 +264,7 @@ async function main() {
     console.error(`webflow-ouro: erro ao ler o item (${live.status}): ${live.texto.slice(0, 300)}`);
     process.exit(1);
   }
-  if ((live.json.fieldData || {}).resumo === campos.resumo) {
+  if (!RASCUNHO && (live.json.fieldData || {}).resumo === campos.resumo) {
     console.log(`webflow-ouro: sem alterações (${campos.resumo}).`);
     return;
   }
@@ -247,6 +276,10 @@ async function main() {
   if (!upd.ok) {
     console.error(`webflow-ouro: erro ao atualizar o item (${upd.status}): ${upd.texto.slice(0, 300)}`);
     process.exit(1);
+  }
+  if (RASCUNHO) {
+    console.log(`webflow-ouro: item atualizado só na versão de trabalho, sem publicar (${campos.resumo}).`);
+    return;
   }
   const pub = await webflow('POST', `/collections/${COLLECTION_ID}/items/publish`, { itemIds: [ITEM_ID] });
   if (!pub.ok) {
