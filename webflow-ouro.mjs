@@ -178,6 +178,8 @@ export function camposDoItem(D) {
     `EUR/USD ${D.usdEur}`, `dia ${typeof D.varDia === 'number' ? fmtPct(D.varDia) : 'n/d'}`,
     // O "Este ano" entra no resumo para o item ser reescrito quando o FECHO_ANO muda, mesmo com a cotação parada.
     `ano ${Number(D.data.slice(0, 4)) === FECHO_ANO.ano && FECHO_ANO.eurG > 0 ? fmtPct(D.eurG / FECHO_ANO.eurG - 1) : 'n/d'}`,
+    // O último dia do histórico também entra, para o item ser reescrito quando a tabela dos últimos dias muda.
+    `hist ${(D.hist || []).length >= 3 ? D.hist[D.hist.length - 1].d : 'n/d'}`,
     D.fonte].join(' | ');
   return { resumo, 'hero-html': embed(hero), 'calculadora-html': embed(calc), 'faq-html': embed(faq) };
 }
