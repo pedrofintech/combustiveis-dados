@@ -5,13 +5,17 @@
 name: Enviar previsão às redações
 
 on:
-  schedule:
-    # 09:30 UTC à quinta = 10:30 em Lisboa no horário de verão (09:30 no de inverno). Corre depois dos runs horários das 6h, 7h, 8h e 9h UTC.
-    - cron: '30 9 * * 4'
-  workflow_dispatch: # para testar à mão (respeita as mesmas guardas)
+  # O horário (quinta às 09:30 UTC) é dado pelo Worker lf-relogio-combustiveis, na Cloudflare, que arranca este workflow.
+  workflow_dispatch: # também serve para testar à mão (respeita as mesmas guardas)
 
 permissions:
   contents: write
+  actions: read   # para a guarda ler as corridas anteriores
+
+# Duas corridas pedidas ao mesmo tempo passam a correr uma a seguir à outra, para a segunda já ver o envio da primeira.
+concurrency:
+  group: enviar-previsao
+  cancel-in-progress: false
 
 jobs:
   enviar:
@@ -21,6 +25,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
+      # Guarda contra envios repetidos: se desde segunda-feira (00:00 UTC) já houve uma corrida em que o passo
+      # "Enviar previsão" terminou com sucesso, esta corrida não volta a enviar. Se a consulta falhar, envia na mesma.
+      - name: Já foi enviado esta semana?
+        id: repetido
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          desde=$(date -u -d "$(( $(date -u +%u) - 1 )) days ago" +%Y-%m-%dT00:00:00Z)
+          enviado=nao
+          for id in $(gh api -X GET "repos/$GITHUB_REPOSITORY/actions/workflows/enviar-previsao.yml/runs" -f created=">=$desde" -F per_page=30 --jq ".workflow_runs[] | select(.id != $GITHUB_RUN_ID) | .id"); do
+            if gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/jobs" --jq '.jobs[].steps[] | select(.name == "Enviar previsão" and .conclusion == "success") | .name' | grep -q .; then enviado=sim; break; fi
+          done
+          echo "enviado=$enviado" >> "$GITHUB_OUTPUT"
+          echo "Já enviado esta semana: $enviado (desde $desde)"
 
       # O cron horário do "Atualizar combustíveis" é atrasado pelo GitHub (3-4 runs por dia em vez de 15),
       # por isso este workflow recalcula a previsão antes de a enviar, para o email levar sempre os números do próprio dia.
@@ -49,7 +68,7 @@ jobs:
         run: node enviar-previsao.mjs
 
       - name: Enviar previsão
-        if: steps.compor.outputs.enviar == 'sim'
+        if: steps.compor.outputs.enviar == 'sim' && steps.repetido.outputs.enviado != 'sim'
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
@@ -64,7 +83,7 @@ jobs:
           body: file://email-corpo.txt
 
       - name: Avisar que a previsão não estava em condições
-        if: steps.compor.outputs.enviar != 'sim'
+        if: steps.compor.outputs.enviar != 'sim' && steps.repetido.outputs.enviado != 'sim'
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
