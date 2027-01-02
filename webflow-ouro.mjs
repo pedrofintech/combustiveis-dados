@@ -148,7 +148,10 @@ export function camposDoItem(D) {
     V18X5: fmtEuro(D.eurG * 0.750 * 5), V192X10: fmtEuro(D.eurG * 0.800 * 10)
   });
   const resumo = [D.data, `24k ${fmtEuro(D.eurG)}`, `19,2k ${fmtEuro(D.eurG * 0.800)}`, fmtUsd(D.xauUsd),
-    `EUR/USD ${D.usdEur}`, `dia ${typeof D.varDia === 'number' ? fmtPct(D.varDia) : 'n/d'}`, D.fonte].join(' | ');
+    `EUR/USD ${D.usdEur}`, `dia ${typeof D.varDia === 'number' ? fmtPct(D.varDia) : 'n/d'}`,
+    // O "Este ano" entra no resumo para o item ser reescrito quando o FECHO_ANO muda, mesmo com a cotação parada.
+    `ano ${Number(D.data.slice(0, 4)) === FECHO_ANO.ano && FECHO_ANO.eurG > 0 ? fmtPct(D.eurG / FECHO_ANO.eurG - 1) : 'n/d'}`,
+    D.fonte].join(' | ');
   return { resumo, 'hero-html': embed(hero), 'calculadora-html': embed(calc), 'faq-html': embed(faq) };
 }
 
