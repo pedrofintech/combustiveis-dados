@@ -32,9 +32,9 @@ const URL_FIXINGS = 'https://api.nbp.pl/api/cenyzlota/last/10/?format=json';
 const URL_RESERVA = 'https://cdn.jsdelivr.net/gh/pedrofintech/lf-site-assets@main/ouro-dados.json';
 
 const GRAMA = 31.1034768; // gramas numa onça troy
-// Igual ao LF_OURO.fecho2025 do script da página: fecho de 31 dez 2025, referência do "Este ano".
-// Em janeiro de 2027 é preciso atualizar os dois sítios (aqui e na página) com o fecho de 2026.
-const FECHO_ANO = { eurG: 118.35, ano: 2026 };
+// Igual ao LF_OURO.fechoAnoAnterior do script da página: fecho de 31 dez 2026, referência do "Este ano".
+// Em janeiro de 2028 é preciso atualizar os dois sítios (aqui e na página) com o fecho de 2027.
+const FECHO_ANO = { eurG: 108.67, ano: 2027 };
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const TOQUES = [
   { id: '24', rot: '24 quilates', sub: 'ouro fino', mil: '999', f: 1 },
