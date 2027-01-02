@@ -145,15 +145,15 @@ function blocoHistorico(D) {
     linhas.push('<div class="lfc-ouro-tq-row">' +
       `<div class="lfc-ouro-tq-cell">${p[2]}/${p[1]}/${p[0]}</div>` +
       `<div class="lfc-ouro-tq-cell is-valor">${fmtEuro(h[i].eur)}</div>` +
-      `<div class="lfc-ouro-tq-cell">${fmtPct(v)}</div>` +
+      `<div class="lfc-ouro-tq-cell">${Math.abs(v) < 0.0005 ? '0,0%' : fmtPct(v)}</div>` +
       '</div>');
   }
   return '\n  <p class="lfc-ouro-calc-sub" style="margin:20px 0 0 0">Preço do grama de ouro fino nos últimos ' + linhas.length + ' dias úteis (preço de fixação internacional, convertido a euros ao câmbio do BCE):</p>\n' +
     '  <div class="lfc-ouro-toques" id="lfc-ouro-historico">\n' +
     '    <div class="lfc-ouro-tq-head-row">\n' +
     '      <div class="lfc-ouro-tq-head-cell">Data</div>\n' +
-    '      <div class="lfc-ouro-tq-head-cell">€ por grama (fino)</div>\n' +
-    '      <div class="lfc-ouro-tq-head-cell">Variação diária</div>\n' +
+    '      <div class="lfc-ouro-tq-head-cell">€ por grama</div>\n' +
+    '      <div class="lfc-ouro-tq-head-cell">Variação</div>\n' +
     '    </div>\n' +
     '    <div>' + linhas.join('') + '</div>\n' +
     '  </div>\n';
